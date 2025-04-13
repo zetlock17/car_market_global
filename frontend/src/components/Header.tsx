@@ -31,7 +31,7 @@ const Header = () => {
   }, []);
   
   useEffect((): void => {
-    if (!catalogRoutes.includes(location.pathname as CatalogRoute)) {
+    if (!catalogRoutes.includes(location.pathname as CatalogRoute) && location.pathname !== '/login') {
       setSelectedCategory("Каталог");
     }
   }, [location.pathname]);
@@ -82,7 +82,7 @@ const Header = () => {
             </Link>
             <Link 
               to="/about-us" 
-              className="block px-4 py-3 text-gray-200 hover:bg-gray-700 text-sm"
+              className="block px-4 py-3 text-gray-200 hover:bg-gray-700 text-sm border-t border-gray-700"
               onClick={() => setMobileMenuOpen(false)}
             >
               О нас
@@ -128,7 +128,7 @@ const Header = () => {
           )}
         </div>
         
-        <Link to="/about-us" className="text-lg font-semibold">О нас</Link>
+        <Link to="/about-us" className="text-lg font-semibold hover:text-gray-300 transition-colors">О нас</Link>
       </div>
     </header>
   );
