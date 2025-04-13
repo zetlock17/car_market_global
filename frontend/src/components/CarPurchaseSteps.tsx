@@ -136,10 +136,10 @@ const CarPurchaseSteps = () => {
                 ${activeStep === index 
                 ? 'opacity-90 scale-110' 
                 : 'scale-100'}`}>
-                <span className={`font-bold text-white text-[80px] transition-all duration-500
+                <span className={`font-bold text-[80px] transition-all duration-500
                 ${activeStep === index 
                 ? 'transform scale-110 text-blue-400'  
-                : ''}`}>
+                : 'text-white'}`}>
                     {step.id}</span>
               </div>
 
