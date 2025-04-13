@@ -7,16 +7,19 @@ import sqlite3
 import os
 import shutil
 from typing import List, Optional
+from dotenv import load_dotenv
+
+# --- Load Environment Variables ---
+load_dotenv()
 
 # --- Constants ---
 DATABASE = 'car_market.db'
 UPLOAD_DIR = "uploads"
 REVIEWS_UPLOAD_DIR = os.path.join(UPLOAD_DIR, "reviews")
-ADMIN_PASSWORD = "123" # Replace with secure storage/env variable
-
-# --- In-memory token storage (Replace with DB/Redis in production) ---
-active_tokens = set() # Use a set for faster lookups
-# ---------------------------------------------------------------------
+# Read password from environment variable
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD")
+if not ADMIN_PASSWORD:
+    raise ValueError("ADMIN_PASSWORD environment variable not set in .env file!")
 
 # --- Database Initialization ---
 def init_db():
@@ -34,9 +37,16 @@ def init_db():
             alt TEXT
         )
     ''')
+    # Create tokens table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS tokens (
+            token TEXT PRIMARY KEY,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    ''')
     conn.commit()
     conn.close()
-    print("Database initialized and 'reviews' table ensured.")
+    print("Database initialized and 'reviews' and 'tokens' tables ensured.")
 
 # --- Pydantic Models ---
 class LoginRequest(BaseModel):
@@ -90,16 +100,23 @@ async def verify_token_header(authorization: Optional[str] = Header(None)):
                 detail="Invalid authentication scheme",
                 headers={"WWW-Authenticate": "Bearer"},
             )
-        if token not in active_tokens:
-            print(f"Invalid or expired token received: {token}")
-            print(f"Currently active tokens: {active_tokens}")
+
+        # Check token in the database
+        conn = sqlite3.connect(DATABASE)
+        cursor = conn.cursor()
+        cursor.execute("SELECT token FROM tokens WHERE token = ?", (token,))
+        result = cursor.fetchone()
+        conn.close()
+
+        if not result:
+            print(f"Invalid or expired token received (not found in DB): {token}")
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Invalid or expired token",
                 headers={"WWW-Authenticate": "Bearer"},
             )
         # Token is valid, proceed
-        print(f"Token verified successfully: {token}")
+        print(f"Token verified successfully (found in DB): {token}")
         return token # Optionally return the token if needed
     except ValueError:
         print("Malformed Authorization header")
@@ -120,11 +137,23 @@ async def read_root():
 
 @app.post("/login")
 async def login(login_request: LoginRequest):
+    # The comparison now uses the ADMIN_PASSWORD loaded from .env
     if login_request.password == ADMIN_PASSWORD:
         token = secrets.token_hex(16)
-        active_tokens.add(token) # Add token to the set
-        print(f"Generated token: {token}")
-        print(f"Active tokens: {active_tokens}")
+        # Store token in the database
+        conn = sqlite3.connect(DATABASE)
+        cursor = conn.cursor()
+        try:
+            cursor.execute("INSERT INTO tokens (token) VALUES (?)", (token,))
+            conn.commit()
+            print(f"Generated and stored token: {token}")
+        except sqlite3.IntegrityError:
+             # Should be rare with secrets.token_hex, but handle just in case
+             conn.rollback()
+             print(f"Token collision for: {token}. This should not happen often.")
+             raise HTTPException(status_code=500, detail="Could not generate unique token")
+        finally:
+            conn.close()
         return {"token": token}
     else:
         raise HTTPException(
