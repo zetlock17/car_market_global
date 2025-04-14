@@ -206,3 +206,41 @@ async def get_reviews():
     except Exception as e:
         print(f"Error fetching reviews: {e}")
         raise HTTPException(status_code=500, detail="Could not fetch reviews")
+
+@app.delete("/reviews/{review_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_review(review_id: int, token: str = Depends(verify_token_header)):
+    conn = sqlite3.connect(DATABASE)
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT src FROM reviews WHERE id = ?", (review_id,))
+    result = cursor.fetchone()
+
+    if not result:
+        conn.close()
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Review not found")
+
+    db_src_path = result[0]
+
+    relative_file_path = db_src_path.lstrip('/')
+    absolute_file_path = os.path.abspath(os.path.join(os.getcwd(), relative_file_path))
+
+    cursor.execute("DELETE FROM reviews WHERE id = ?", (review_id,))
+    conn.commit()
+
+    if cursor.rowcount == 0:
+        conn.close()
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Review not found during delete")
+
+    try:
+        if os.path.exists(absolute_file_path):
+            os.remove(absolute_file_path)
+            print(f"Deleted file: {absolute_file_path}")
+        else:
+            print(f"File not found, could not delete: {absolute_file_path}")
+           
+    except OSError as e:
+        print(f"Error deleting file {absolute_file_path}: {e}")
+
+    conn.close()
+    print(f"Review deleted: ID={review_id}")
+    return None

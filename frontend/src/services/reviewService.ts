@@ -35,3 +35,15 @@ export const addReview = async (formData: FormData): Promise<Review> => {
     throw new Error(error.response?.data?.detail || 'Failed to add review');
   }
 };
+
+export const deleteReview = async (reviewId: number): Promise<void> => {
+  try {
+    await apiClient.delete(`/reviews/${reviewId}`);
+  } catch (error: any) {
+    console.error(`Failed to delete review ${reviewId}:`, error);
+    if (error.response?.status === 401) {
+        throw new Error('Unauthorized. Please log in again.');
+    }
+    throw new Error(error.response?.data?.detail || `Failed to delete review ${reviewId}`);
+  }
+};

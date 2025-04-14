@@ -1,11 +1,13 @@
 import { useNavigate } from 'react-router-dom';
 import React, { useState } from 'react';
 import AddReview from './AddReview';
+import DeleteReview from './DeleteReview';
 
 const AdminPanel = () => {
   const navigate = useNavigate();
 
   const [isAddReviewVisible, setIsAddReviewVisible] = useState<boolean>(false);
+  const [isDeleteReviewVisible, setIsDeleteReviewVisible] = useState<boolean>(false);
 
   const handleLogout = () => {
     localStorage.removeItem('authToken');
@@ -30,13 +32,26 @@ const AdminPanel = () => {
 
         <div className="mb-8">
           <h3
-            className="text-xl font-semibold text-gray-200 mb-4 cursor-pointer hover:text-blue-400 transition-colors"
-            onClick={() => setIsAddReviewVisible(!isAddReviewVisible)} // Toggle visibility on click
+            className="text-xl font-semibold text-gray-200 mb-4 cursor-pointer hover:text-blue-400 transition-colors flex justify-between items-center"
+            onClick={() => setIsAddReviewVisible(!isAddReviewVisible)}
           >
-            Добавить новый отзыв {isAddReviewVisible ? '▲' : '▼'} {/* Add indicator */}
+            <span>Добавить новый отзыв</span>
+            <span>{isAddReviewVisible ? '▲' : '▼'}</span>
           </h3>
           {isAddReviewVisible && <AddReview />}
         </div>
+
+        <div className="mb-8">
+          <h3
+            className="text-xl font-semibold text-gray-200 mb-4 cursor-pointer hover:text-blue-400 transition-colors flex justify-between items-center"
+            onClick={() => setIsDeleteReviewVisible(!isDeleteReviewVisible)}
+          >
+            <span>Удалить существующий отзыв</span>
+            <span>{isDeleteReviewVisible ? '▲' : '▼'}</span> 
+          </h3>
+          {isDeleteReviewVisible && <DeleteReview />}
+        </div>
+
       </div>
     </section>
   );
