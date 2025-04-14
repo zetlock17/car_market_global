@@ -3,7 +3,7 @@ import { Navigate, Outlet } from 'react-router-dom';
 import { verifyToken } from '../services/authService';
 
 const ProtectedRoute = () => {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null); // null indicates loading state initially
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
@@ -24,12 +24,12 @@ const ProtectedRoute = () => {
           setIsAuthenticated(true);
         } else {
           console.log('Token verification failed, removing token and redirecting.');
-          localStorage.removeItem('authToken'); // Remove invalid token
+          localStorage.removeItem('authToken');
           setIsAuthenticated(false);
         }
       } catch (error) {
         console.error('Error during token verification:', error);
-        localStorage.removeItem('authToken'); // Remove token on error too
+        localStorage.removeItem('authToken');
         setIsAuthenticated(false);
       } finally {
         setIsLoading(false);
@@ -37,15 +37,12 @@ const ProtectedRoute = () => {
     };
 
     checkAuth();
-  }, []); // Empty dependency array ensures this runs only once on mount
+  }, []);
 
   if (isLoading) {
-    // Optional: Render a loading spinner or message
     return <div className="flex justify-center items-center h-screen"><p className="text-xl text-gray-400">Проверка авторизации...</p></div>;
   }
-
-  // If authenticated, render the child route (AdminPanel via Outlet)
-  // If not authenticated, redirect to login
+  
   return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />;
 };
 

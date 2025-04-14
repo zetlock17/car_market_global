@@ -78,15 +78,13 @@ const ReviewsBlock = () => {
 
   const handleFullscreen = (item: ReviewItem) => {
     const elementId = `review-${item.id}`;
-    const containerElement = document.getElementById(elementId); // The container div
-    const mediaElement = containerElement?.querySelector('img, video') as HTMLElement | null; // Get the actual img or video
+    const containerElement = document.getElementById(elementId);
+    const mediaElement = containerElement?.querySelector('img, video') as HTMLElement | null;
 
     if (mediaElement && document.fullscreenEnabled) {
         if (!document.fullscreenElement) {
-            // Request fullscreen on the media element itself
             mediaElement.requestFullscreen().catch(err => {
                 alert(`Error attempting to enable full-screen mode: ${err.message} (${err.name})`);
-                // Fallback for images if fullscreen fails
                 if (item.type === 'image') {
                     window.open(item.src, '_blank');
                 }
@@ -95,11 +93,8 @@ const ReviewsBlock = () => {
             document.exitFullscreen();
         }
     } else if (item.type === 'image') {
-        // Fallback for images if fullscreen API is not enabled/supported
         window.open(item.src, '_blank');
     }
-    // For video, if fullscreen API is not available, rely on native controls
-    // which usually have their own fullscreen button.
   };
 
   return (
@@ -151,15 +146,13 @@ const ReviewsBlock = () => {
                     ) : (
                       <video
                         src={item.src}
-                        controls // This attribute requests the browser's default video controls
+                        controls 
                         className="max-w-full max-h-full object-contain"
                         preload="metadata"
-                        // Stop propagation to prevent carousel swipe when interacting with video controls
                         onClick={(e) => e.stopPropagation()}
-                        onTouchStart={(e) => e.stopPropagation()} // Also stop touch start propagation
-                        onTouchMove={(e) => e.stopPropagation()} // Stop touch move propagation
-                        onTouchEnd={(e) => e.stopPropagation()} // Stop touch end propagation
-                        // The browser should provide a fullscreen button as part of its native controls
+                        onTouchStart={(e) => e.stopPropagation()}
+                        onTouchMove={(e) => e.stopPropagation()} 
+                        onTouchEnd={(e) => e.stopPropagation()}
                       >
                         Ваш браузер не поддерживает видео тег.
                       </video>

@@ -1,13 +1,13 @@
 import React, { useState, FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom'; // Import useNavigate
-import { login } from '../services/authService'; // Import the login function
+import { useNavigate } from 'react-router-dom';
+import { login } from '../services/authService';
 
 const AuthPanel = () => {
   const [password, setPassword] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
-  const navigate = useNavigate(); // Initialize navigate
+  const navigate = useNavigate();
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -18,21 +18,16 @@ const AuthPanel = () => {
     try {
       const response = await login(password);
       setSuccess('Login successful! Token stored.');
-      // Store the token in localStorage
       localStorage.setItem('authToken', response.token);
       console.log('Login successful, token stored:', response.token);
-
-      // Redirect to admin panel after a short delay
-      setTimeout(() => {
-        navigate('/admin'); // Redirect to the admin panel route
-      }, 1000); // 1 second delay
+      navigate('/admin');
 
     } catch (err: any) {
       setError(err.message || 'Login failed');
       console.error('Login error:', err);
     } finally {
       setLoading(false);
-      setPassword(''); // Clear password field after attempt
+      setPassword('');
     }
   };
 
@@ -59,7 +54,7 @@ const AuthPanel = () => {
               onChange={(e) => setPassword(e.target.value)}
               required
               className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 focus:ring-blue-500 focus:border-blue-500 transition duration-200"
-              placeholder="••••••••"
+              placeholder=""
             />
           </div>
 
