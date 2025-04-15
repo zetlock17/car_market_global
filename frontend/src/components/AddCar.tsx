@@ -1,4 +1,4 @@
-import React, { useState, ChangeEvent, FormEvent } from 'react';
+import React, { useState, ChangeEvent, FormEvent, useRef } from 'react';
 import { addCar } from '../services/carService';
 
 const carTypes = [
@@ -36,6 +36,10 @@ const AddCar = () => {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [photoPreviewUrls, setPhotoPreviewUrls] = useState<string[]>([]);
+  const [draggedPhotoIndex, setDraggedPhotoIndex] = useState<number | null>(null);
+  const [touchedPhotoIndex, setTouchedPhotoIndex] = useState<number | null>(null);
+  const [isReordering, setIsReordering] = useState(false);
+  const photoRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   const handlePhotosChange = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
@@ -52,6 +56,151 @@ const AddCar = () => {
       setPhotoPreviewUrls([]);
     }
   };
+
+  // Drag and drop handlers for photo reordering
+  const handleDragStart = (index: number) => {
+    setDraggedPhotoIndex(index);
+  };
+
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault(); // This allows dropping
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>, dropIndex: number) => {
+    e.preventDefault();
+    if (draggedPhotoIndex === null) return;
+    
+    // Reorder photo preview URLs
+    const newPhotoPreviewUrls = [...photoPreviewUrls];
+    const draggedItem = newPhotoPreviewUrls[draggedPhotoIndex];
+    newPhotoPreviewUrls.splice(draggedPhotoIndex, 1);
+    newPhotoPreviewUrls.splice(dropIndex, 0, draggedItem);
+    setPhotoPreviewUrls(newPhotoPreviewUrls);
+    
+    // Also reorder the actual files
+    if (photos) {
+      const filesArray = Array.from(photos);
+      const draggedFile = filesArray[draggedPhotoIndex];
+      filesArray.splice(draggedPhotoIndex, 1);
+      filesArray.splice(dropIndex, 0, draggedFile);
+      
+      // Create a new FileList using DataTransfer
+      const dt = new DataTransfer();
+      filesArray.forEach(file => dt.items.add(file));
+      setPhotos(dt.files);
+    }
+    
+    setDraggedPhotoIndex(null);
+  };
+
+  const handleDragEnd = () => {
+    setDraggedPhotoIndex(null);
+  };
+
+  // Touch handlers for mobile devices
+  const handleTouchStart = (index: number, e: React.TouchEvent) => {
+    setTouchedPhotoIndex(index);
+    setIsReordering(true);
+    
+    // Prevent scrolling while dragging
+    if (e.cancelable) {
+      e.preventDefault();
+    }
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (touchedPhotoIndex === null || !isReordering) return;
+    
+    // Prevent scrolling while dragging
+    if (e.cancelable) {
+      e.preventDefault();
+    }
+    
+    // Find the element under the touch point
+    const touch = e.touches[0];
+    const elementsAtPoint = document.elementsFromPoint(touch.clientX, touch.clientY);
+    
+    // Find if we're hovering over any photo container
+    for (const element of elementsAtPoint) {
+      // Check if the element has a data-index attribute (our photo containers)
+      const photoIndex = element.getAttribute('data-photo-index');
+      if (photoIndex !== null && parseInt(photoIndex) !== touchedPhotoIndex) {
+        // Highlight the target element
+        const targetIndex = parseInt(photoIndex);
+        photoRefs.current.forEach((ref, idx) => {
+          if (ref) {
+            if (idx === targetIndex) {
+              ref.style.boxShadow = '0 0 0 2px #3b82f6';
+            } else if (idx !== touchedPhotoIndex) {
+              ref.style.boxShadow = '';
+            }
+          }
+        });
+        return;
+      }
+    }
+    
+    // If not hovering over any photo, reset highlights
+    photoRefs.current.forEach((ref, idx) => {
+      if (ref && idx !== touchedPhotoIndex) {
+        ref.style.boxShadow = '';
+      }
+    });
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchedPhotoIndex === null || !isReordering) {
+      setIsReordering(false);
+      return;
+    }
+    
+    // Find the element under the touch point where we released
+    const touch = e.changedTouches[0];
+    const elementsAtPoint = document.elementsFromPoint(touch.clientX, touch.clientY);
+    
+    // Reset all highlights
+    photoRefs.current.forEach(ref => {
+      if (ref) ref.style.boxShadow = '';
+    });
+    
+    // Find if we're over any photo container
+    for (const element of elementsAtPoint) {
+      const photoIndex = element.getAttribute('data-photo-index');
+      if (photoIndex !== null) {
+        const targetIndex = parseInt(photoIndex);
+        if (targetIndex !== touchedPhotoIndex) {
+          // Reorder photos (same logic as handleDrop)
+          const newPhotoPreviewUrls = [...photoPreviewUrls];
+          const draggedItem = newPhotoPreviewUrls[touchedPhotoIndex];
+          newPhotoPreviewUrls.splice(touchedPhotoIndex, 1);
+          newPhotoPreviewUrls.splice(targetIndex, 0, draggedItem);
+          setPhotoPreviewUrls(newPhotoPreviewUrls);
+          
+          // Also reorder the actual files
+          if (photos) {
+            const filesArray = Array.from(photos);
+            const draggedFile = filesArray[touchedPhotoIndex];
+            filesArray.splice(touchedPhotoIndex, 1);
+            filesArray.splice(targetIndex, 0, draggedFile);
+            
+            // Create a new FileList using DataTransfer
+            const dt = new DataTransfer();
+            filesArray.forEach(file => dt.items.add(file));
+            setPhotos(dt.files);
+          }
+        }
+        break;
+      }
+    }
+    
+    setTouchedPhotoIndex(null);
+    setIsReordering(false);
+  };
+
+  // Ensure refs array is updated when photos change
+  React.useEffect(() => {
+    photoRefs.current = photoRefs.current.slice(0, photoPreviewUrls.length);
+  }, [photoPreviewUrls.length]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -338,32 +487,60 @@ const AddCar = () => {
           accept="image/*"
           className="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-800 file:text-gray-100 hover:file:bg-blue-700 cursor-pointer"
         />
-        <p className="mt-1 text-xs text-gray-400">Первая фотография будет использоваться как основная</p>
+        {/* <p className="mt-1 text-xs text-gray-400">Первая фотография будет использоваться как основная</p> */}
       </div>
       
-      {/* Photo Previews */}
+      {/* Photo Previews with drag and drop + touch support */}
       {photoPreviewUrls.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mt-4">
-          {photoPreviewUrls.map((url, index) => (
-            <div key={index} className={`relative rounded-lg overflow-hidden h-32 ${index === 0 ? 'ring-2 ring-blue-500' : ''} ${index === 1 ? 'ring-2 ring-blue-500' : ''}`}>
-              <img 
-                src={url} 
-                alt={`Preview ${index + 1}`} 
-                className="w-full h-full object-cover"
-              />
-              {index === 0 && (
-                <div className="absolute top-0 right-0 bg-blue-800 text-white text-xs px-2 py-1 rounded-bl-lg">
-                  Основное
+        <>
+          <p className="text-sm text-gray-400">Перетащите фотографии, чтобы изменить их порядок (поддерживается на мобильных устройствах).</p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mt-4">
+            {photoPreviewUrls.map((url, index) => (
+              <div 
+                key={index}
+                ref={el => { photoRefs.current[index] = el }}
+                data-photo-index={index}
+                className={`relative rounded-lg overflow-hidden h-32 ${
+                  index === 0 ? 'ring-2 ring-blue-500' : ''
+                } 
+                ${
+                  index === 1 ? 'ring-2 ring-blue-500' : ''
+                }
+                ${
+                  (draggedPhotoIndex === index || touchedPhotoIndex === index) ? 'opacity-50 scale-95' : ''
+                } cursor-move transition-all duration-200 hover:shadow-lg active:scale-95`}
+                draggable={true}
+                onDragStart={() => handleDragStart(index)}
+                onDragOver={handleDragOver}
+                onDrop={(e) => handleDrop(e, index)}
+                onDragEnd={handleDragEnd}
+                onTouchStart={(e) => handleTouchStart(index, e)}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={handleTouchEnd}
+              >
+                <img 
+                  src={url} 
+                  alt={`Preview ${index + 1}`} 
+                  className="w-full h-full object-cover"
+                  draggable={false} // Prevent image dragging on mobile
+                />
+                {index === 0 && (
+                  <div className="absolute top-0 right-0 bg-blue-800 text-white text-xs px-2 py-1 rounded-bl-lg">
+                    Основная
+                  </div>
+                )}
+                {index === 1 && (
+                  <div className="absolute top-0 right-0 bg-blue-800 text-white text-xs px-2 py-1 rounded-bl-lg">
+                    Дополнительная
+                  </div>
+                )}
+                <div className="absolute bottom-0 left-0 right-0 bg-black/50 text-white text-xs px-2 py-1">
+                  {index + 1}
                 </div>
-              )}
-              {index === 1 && (
-                <div className="absolute top-0 right-0 bg-blue-800 text-white text-xs px-2 py-1 rounded-bl-lg">
-                  Дополнительная
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
+              </div>
+            ))}
+          </div>
+        </>
       )}
       
       {/* Error and Success Messages */}

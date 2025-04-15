@@ -69,6 +69,33 @@ export const getCars = async (carType?: string): Promise<Car[]> => {
   }
 };
 
+export const getCar = async (carId: number): Promise<Car> => {
+  try {
+    const response = await apiClient.get<Car[]>(`/cars`);
+    
+    // Since the backend doesn't have a dedicated endpoint for a single car,
+    // we fetch all cars and filter for the one we want
+    const car = response.data.find(car => car.id === carId);
+    
+    if (!car) {
+      throw new Error(`Car with ID ${carId} not found`);
+    }
+    
+    // Transform photo URLs to include the base URL
+    if (car.photos && car.photos.length > 0) {
+      car.photos = car.photos.map(photo => ({
+        ...photo,
+        src: `${apiClient.defaults.baseURL}${photo.src}`
+      }));
+    }
+    
+    return car;
+  } catch (error: any) {
+    console.error(`Failed to fetch car ${carId}:`, error);
+    throw new Error(error.response?.data?.detail || `Failed to fetch car ${carId}`);
+  }
+};
+
 export const deleteCar = async (carId: number): Promise<void> => {
   try {
     await apiClient.delete(`/cars/${carId}`);

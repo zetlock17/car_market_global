@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { getCars, deleteCar, Car } from '../services/carService';
 
 const ITEMS_PER_PAGE = 5;
