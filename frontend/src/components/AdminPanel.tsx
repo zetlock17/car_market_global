@@ -2,12 +2,14 @@ import { useNavigate } from 'react-router-dom';
 import React, { useState } from 'react';
 import AddReview from './AddReview';
 import DeleteReview from './DeleteReview';
+import AddCar from './AddCar';
 
 const AdminPanel = () => {
   const navigate = useNavigate();
 
   const [isAddReviewVisible, setIsAddReviewVisible] = useState<boolean>(false);
   const [isDeleteReviewVisible, setIsDeleteReviewVisible] = useState<boolean>(false);
+  const [isAddCarVisible, setIsAddCarVisible] = useState<boolean>(false);
 
   const handleLogout = () => {
     localStorage.removeItem('authToken');
@@ -28,6 +30,17 @@ const AdminPanel = () => {
           >
             Выйти
           </button>
+        </div>
+
+        <div className="mb-8">
+          <h3
+            className="text-xl font-semibold text-gray-200 mb-4 cursor-pointer hover:text-blue-400 transition-colors flex justify-between items-center"
+            onClick={() => setIsAddCarVisible(!isAddCarVisible)}
+          >
+            <span>Добавить автомобиль</span>
+            <span>{isAddCarVisible ? '▲' : '▼'}</span>
+          </h3>
+          {isAddCarVisible && <AddCar />}
         </div>
 
         <div className="mb-8">

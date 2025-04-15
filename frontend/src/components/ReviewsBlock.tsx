@@ -97,6 +97,43 @@ const ReviewsBlock = () => {
     }
   };
 
+  const getPaginationItems = (totalItems: number, activeIndex: number, maxDots: number = 7): (number | '...')[] => {
+    if (totalItems <= maxDots) {
+      return Array.from({ length: totalItems }, (_, i) => i);
+    }
+
+    const siblingCount = 1;
+    const firstPageIndex = 0;
+    const lastPageIndex = totalItems - 1;
+
+    const leftSiblingIndex = Math.max(activeIndex - siblingCount, firstPageIndex + 1);
+    const rightSiblingIndex = Math.min(activeIndex + siblingCount, lastPageIndex - 1);
+
+    const shouldShowLeftDots = leftSiblingIndex > firstPageIndex + 1;
+    const shouldShowRightDots = rightSiblingIndex < lastPageIndex - 1;
+
+    if (!shouldShowLeftDots && shouldShowRightDots) {
+      let leftItemCount = 3 + 2 * siblingCount;
+      let leftRange = Array.from({ length: leftItemCount }, (_, i) => i);
+      return [...leftRange, '...', lastPageIndex];
+    }
+
+    if (shouldShowLeftDots && !shouldShowRightDots) {
+      let rightItemCount = 3 + 2 * siblingCount;
+      let rightRange = Array.from({ length: rightItemCount }, (_, i) => lastPageIndex - i).reverse();
+      return [firstPageIndex, '...', ...rightRange];
+    }
+
+    if (shouldShowLeftDots && shouldShowRightDots) {
+      let middleRange = Array.from({ length: rightSiblingIndex - leftSiblingIndex + 1 }, (_, i) => leftSiblingIndex + i);
+      return [firstPageIndex, '...', ...middleRange, '...', lastPageIndex];
+    }
+
+    return Array.from({ length: totalItems }, (_, i) => i);
+  };
+
+  const paginationItems = getPaginationItems(reviews.length, activeIndex);
+
   return (
     <section className="py-12 px-4 bg-gray-900">
       <div className="container mx-auto max-w-4xl">
@@ -188,16 +225,25 @@ const ReviewsBlock = () => {
 
               {reviews.length > 1 && (
                 <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 z-20 flex space-x-2 p-2 bg-gray-900/30 rounded-full">
-                  {reviews.map((_, index) => (
-                    <button
-                      key={index}
-                      onClick={() => goToReview(index)}
-                      disabled={animating}
-                      className={`w-2 h-2 rounded-full transition-all duration-300
-                                  ${activeIndex === index ? 'bg-blue-500 scale-125' : 'bg-gray-500 hover:bg-gray-400'}`}
-                      aria-label={`Перейти к отзыву ${index + 1}`}
-                    />
-                  ))}
+                  {paginationItems.map((item, index) => {
+                    if (item === '...') {
+                      return (
+                        <span key={`ellipsis-${index}`} className="w-2 h-2 flex items-center justify-center text-gray-400 text-xs px-1">
+                          ...
+                        </span>
+                      );
+                    }
+                    return (
+                      <button
+                        key={item}
+                        onClick={() => goToReview(item)}
+                        disabled={animating}
+                        className={`w-2 h-2 rounded-full transition-all duration-300 flex-shrink-0
+                                    ${activeIndex === item ? 'bg-blue-500 scale-125' : 'bg-gray-500 hover:bg-gray-400'}`}
+                        aria-label={`Перейти к отзыву ${item + 1}`}
+                      />
+                    );
+                  })}
                 </div>
               )}
             </>
