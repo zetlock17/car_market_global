@@ -115,15 +115,6 @@ const CarPage = () => {
     }
   };
 
-  const getCarTypeLabel = (carType: string): string => {
-    switch(carType) {
-      case 'automobile': return 'Легковая';
-      case 'special': return 'Спецтехника';
-      case 'cargo_passenger': return 'Грузопассажирская';
-      default: return carType;
-    }
-  };
-
   if (isLoading) {
     return (
       <div className="flex justify-center items-center py-20">

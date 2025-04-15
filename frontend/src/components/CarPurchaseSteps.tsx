@@ -19,7 +19,9 @@ const CarPurchaseSteps = () => {
   const [touchEnd, setTouchEnd] = useState<number>(0);
   const [animating, setAnimating] = useState<boolean>(false);
   const [hasTouchScreen, setHasTouchScreen] = useState<boolean>(false);
+  const [isVisible, setIsVisible] = useState<boolean>(false);
   const carouselRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const detectTouch = () => {
@@ -30,6 +32,24 @@ const CarPurchaseSteps = () => {
     };
     
     detectTouch();
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   const steps: Step[] = [
@@ -109,16 +129,28 @@ const CarPurchaseSteps = () => {
   };
 
   return (
-    <section className="py-12 px-4 bg-gray-900">
+    <section 
+      ref={sectionRef}
+      className="py-12 px-4 bg-gray-900 overflow-hidden"
+    >
       <div className="container mx-auto max-w-6xl">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-5 text-gray-100">
+        <h2 
+          className={`text-3xl md:text-4xl font-bold text-center mb-5 text-gray-100 transform transition-all duration-1000 ease-out
+          ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
+        >
           Процесс покупки автомобиля
         </h2>
-        <p className="text-gray-300 text-center mb-10 max-w-3xl mx-auto">
+        <p 
+          className={`text-gray-300 text-center mb-10 max-w-3xl mx-auto transform transition-all duration-1000 delay-300 ease-out
+          ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}
+        >
           Мы сделали процесс покупки автомобиля максимально простым и удобным для вас
         </p>
 
-        <div className="hidden md:grid grid-cols-6 gap-4 mb-8">
+        <div 
+          className={`hidden md:grid grid-cols-6 gap-4 mb-8 transform transition-all duration-1000 delay-500 ease-out
+          ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-16 opacity-0'}`}
+        >
           {steps.map((step, index) => (
             <button
               key={step.id}
@@ -126,17 +158,24 @@ const CarPurchaseSteps = () => {
               disabled={animating}
               className={`
                 py-4 px-2 flex flex-col items-center justify-center rounded-lg 
-                transition-all duration-500 border relative overflow-hidden
+                transition-transform transition-colors duration-300 border relative overflow-hidden
                 ${activeStep === index 
                   ? 'bg-blue-800 border-blue-600 shadow-lg scale-105' 
                   : 'bg-gray-800 border-gray-700 hover:bg-gray-700'}
               `}
+              style={{ 
+                transitionDelay: `${500 + index * 100}ms`,
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible 
+                  ? 'translateX(0) translateY(0)' 
+                  : `translateX(${index % 2 === 0 ? '-' : ''}20px) translateY(20px)`
+              }}
             >
-              <div className={`absolute -right-0 -bottom-6 opacity-20 transition-all transform duration-500 ease-in-out
+              <div className={`absolute -right-0 -bottom-6 opacity-20 transition-transform transition-opacity duration-300 ease-in-out
                 ${activeStep === index 
                 ? 'opacity-90 scale-110' 
                 : 'scale-100'}`}>
-                <span className={`font-bold text-[80px] transition-all duration-500
+                <span className={`font-bold text-[80px] transition-colors transition-transform duration-200
                 ${activeStep === index 
                 ? 'transform scale-110 text-blue-400'  
                 : 'text-white'}`}>
@@ -153,20 +192,29 @@ const CarPurchaseSteps = () => {
           ))}
         </div>
 
-        <div className="flex justify-center items-center mb-6 md:hidden">
+        <div 
+          className={`flex justify-center items-center mb-6 md:hidden transform transition-all duration-700 delay-500 ease-out
+          ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}
+        >
           {steps.map((step, index) => (
             <div 
               key={step.id} 
               onClick={() => goToStep(index)}
               className={`w-2 h-2 rounded-full mx-1 transition-all duration-300 cursor-pointer
                 ${activeStep === index ? 'bg-blue-500 w-4' : 'bg-gray-600 hover:bg-gray-500'}`}
+              style={{ 
+                transitionDelay: `${500 + index * 50}ms`,
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'scale(1)' : 'scale(0.5)'
+              }}
             />
           ))}
         </div>
 
         <div
           ref={carouselRef}
-          className="relative overflow-hidden w-full rounded-lg shadow-xl"
+          className={`relative overflow-hidden w-full rounded-lg shadow-xl transform transition-all duration-1000 delay-700 ease-out
+          ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'}`}
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
@@ -176,7 +224,7 @@ const CarPurchaseSteps = () => {
             <div 
               key={step.id} 
               className={`absolute top-0 left-0 w-full p-6 bg-gray-800 border border-gray-700 rounded-lg
-                transition-all duration-300 ease-out
+                transition-transform transition-opacity duration-200 ease-out
                 ${activeStep === index 
                   ? 'opacity-100 translate-x-0 z-10 scale-100' 
                   : activeStep > index 
@@ -197,7 +245,10 @@ const CarPurchaseSteps = () => {
         </div>
 
         {!hasTouchScreen && (
-          <div className="md:hidden flex justify-between mt-6">
+          <div 
+            className={`md:hidden flex justify-between mt-6 transform transition-all duration-700 delay-800 ease-out
+            ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}
+          >
             <button
               onClick={goToPrevStep}
               disabled={activeStep === 0 || animating}

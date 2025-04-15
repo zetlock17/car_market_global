@@ -1,41 +1,76 @@
+import React, { useEffect, useRef, useState } from 'react';
+
 const WelcomeBlock = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    // Component is visible on initial load, but still add animation
+    setIsVisible(true);
+    
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <section 
-      className="py-8 sm:py-12 md:py-16 rounded-xl relative bg-cover bg-center"
+      ref={sectionRef}
+      className="relative py-16 sm:py-24 min-h-[80vh] flex flex-col justify-center overflow-hidden bg-gray-900 rounded-lg shadow-lg"
       style={{
-        backgroundImage: "url('/src/assets/car-background.jpg')",
+        backgroundImage: 'linear-gradient(to right, rgba(17, 24, 39, 0.9), rgba(31, 41, 55, 0.3)), url("/src/assets/car-background.jpg")',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
       }}
     >
-      <div 
-        className="absolute inset-0 rounded-lg"
-        style={{
-          background: 'linear-gradient(to right, rgb(17, 24, 39) 0%, rgba(17, 24, 39, 0.7) 50%, rgba(17, 24, 39, 0) 100%)'
-        }}
-      ></div>
-      
-      <div className="container mx-auto px-4 max-w-6xl relative z-10">
-        <header className="text-left mb-8 md:mb-12">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-100 mb-2 md:mb-4">
+      <div className="container mx-auto px-4 max-w-6xl">
+        <header className="mb-16 md:mb-20">
+          <h1 
+            className={`text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-100 mb-4 leading-tight transform transition-all duration-1000 ease-out
+            ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-16 opacity-0'}`}
+          >
             Авто и спецтехника из-за Китая, Кореи, Японии и Европы
           </h1>
-          <p className="text-lg sm:text-xl text-gray-300 mb-6 md:mb-8">
+          <p 
+            className={`text-lg sm:text-xl text-gray-300 mb-6 md:mb-8 transform transition-all duration-1000 delay-300 ease-out
+            ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-12 opacity-0'}`}
+          >
             Немного информации о компании
           </p>
-          <button className="w-full sm:w-auto bg-blue-800 hover:bg-blue-900 text-gray-100 font-medium py-2 sm:py-3 px-6 sm:px-8 rounded-lg transition-colors duration-300 shadow-md">
+          <button 
+            className={`w-full sm:w-auto bg-blue-800 hover:bg-blue-900 text-gray-100 font-medium py-2 sm:py-3 px-6 sm:px-8 rounded-lg transition-all duration-1000 delay-500 ease-out
+            ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}
+          >
             Подобрать автомобиль
           </button>
         </header>
         
         <div className="mt-10 md:mt-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
-          <div className="bg-gray-800 bg-opacity-75 p-4 sm:p-6 rounded-lg shadow-md text-center border border-gray-800">
-            <p className="text-base sm:text-lg font-semibold text-gray-200">Факты и статистика</p>
-          </div>
-          <div className="bg-gray-800 bg-opacity-75 p-4 sm:p-6 rounded-lg shadow-md text-center border border-gray-800">
-            <p className="text-base sm:text-lg font-semibold text-gray-200">Факты и статистика</p>
-          </div>
-          <div className="bg-gray-800 bg-opacity-75 p-4 sm:p-6 rounded-lg shadow-md text-center border border-gray-800">
-            <p className="text-base sm:text-lg font-semibold text-gray-200">Факты и статистика</p>
-          </div>
+          {[0, 1, 2].map((index) => (
+            <div 
+              key={index}
+              className={`bg-gray-800 bg-opacity-75 p-4 sm:p-6 rounded-lg shadow-md text-center border border-gray-800 transform transition-all duration-1000 ease-out
+              ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
+              style={{ transitionDelay: `${700 + index * 200}ms` }}
+            >
+              <p className="text-base sm:text-lg font-semibold text-gray-200">Факты и статистика</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

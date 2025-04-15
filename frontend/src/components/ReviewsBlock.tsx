@@ -10,7 +10,9 @@ const ReviewsBlock = () => {
   const [touchEnd, setTouchEnd] = useState<number>(0);
   const [animating, setAnimating] = useState<boolean>(false);
   const [hasTouchScreen, setHasTouchScreen] = useState<boolean>(false);
+  const [isVisible, setIsVisible] = useState<boolean>(false);
   const carouselRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const detectTouch = () => {
@@ -36,6 +38,24 @@ const ReviewsBlock = () => {
     };
 
     fetchReviews();
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   const handleTouchStart = (e: TouchEvent) => {
@@ -135,16 +155,28 @@ const ReviewsBlock = () => {
   const paginationItems = getPaginationItems(reviews.length, activeIndex);
 
   return (
-    <section className="py-12 px-4 bg-gray-900">
+    <section 
+      ref={sectionRef}
+      className="py-12 px-4 bg-gray-900 overflow-hidden"
+    >
       <div className="container mx-auto max-w-4xl">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-5 text-gray-100">
+        <h2 
+          className={`text-3xl md:text-4xl font-bold text-center mb-5 text-gray-100 transform transition-all duration-1000 ease-out
+          ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
+        >
           Отзывы наших клиентов
         </h2>
-        <p className="text-gray-300 text-center mb-10 max-w-3xl mx-auto">
+        <p 
+          className={`text-gray-300 text-center mb-10 max-w-3xl mx-auto transform transition-all duration-1000 delay-300 ease-out
+          ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}
+        >
           Посмотрите фото и видео от довольных покупателей
         </p>
 
-        <div className="relative">
+        <div 
+          className={`relative transform transition-all duration-1000 delay-500 ease-out
+          ${isVisible ? 'translate-x-0 opacity-100' : 'translate-x-16 opacity-0'}`}
+        >
           {isLoading && <div className="text-center text-gray-400 py-10">Загрузка отзывов...</div>}
           {error && <div className="text-center text-red-400 py-10">Ошибка: {error}</div>}
           {!isLoading && !error && reviews.length === 0 && (
@@ -204,8 +236,9 @@ const ReviewsBlock = () => {
                     onClick={goToPrevReview}
                     disabled={activeIndex === 0 || animating}
                     className={`absolute top-1/2 left-2 md:left-4 transform -translate-y-1/2 z-20
-                                bg-gray-800/50 hover:bg-gray-700/70 text-white rounded-full p-2 transition-opacity duration-300
-                                disabled:opacity-30 disabled:cursor-not-allowed`}
+                                bg-gray-800/50 hover:bg-gray-700/70 text-white rounded-full p-2 transition-all duration-500
+                                disabled:opacity-30 disabled:cursor-not-allowed
+                                ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}
                     aria-label="Предыдущий отзыв"
                   >
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
@@ -214,8 +247,9 @@ const ReviewsBlock = () => {
                     onClick={goToNextReview}
                     disabled={activeIndex === reviews.length - 1 || animating}
                     className={`absolute top-1/2 right-2 md:right-4 transform -translate-y-1/2 z-20
-                                bg-gray-800/50 hover:bg-gray-700/70 text-white rounded-full p-2 transition-opacity duration-300
-                                disabled:opacity-30 disabled:cursor-not-allowed`}
+                                bg-gray-800/50 hover:bg-gray-700/70 text-white rounded-full p-2 transition-all duration-500
+                                disabled:opacity-30 disabled:cursor-not-allowed
+                                ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}
                     aria-label="Следующий отзыв"
                   >
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
@@ -224,7 +258,9 @@ const ReviewsBlock = () => {
               )}
 
               {reviews.length > 1 && (
-                <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 z-20 flex space-x-2 p-2 bg-gray-900/30 rounded-full">
+                <div className={`absolute bottom-1 left-1/2 transform -translate-x-1/2 z-20 flex space-x-2 p-2 bg-gray-900/30 rounded-full
+                               transition-all duration-700 delay-700
+                               ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
                   {paginationItems.map((item, index) => {
                     if (item === '...') {
                       return (

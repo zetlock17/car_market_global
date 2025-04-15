@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getCars, Car } from '../services/carService';
 
@@ -7,6 +7,8 @@ const SpecialVehiclesPage = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [hoveredCarId, setHoveredCarId] = useState<number | null>(null);
+  const [isVisible, setIsVisible] = useState<boolean>(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -24,6 +26,31 @@ const SpecialVehiclesPage = () => {
     };
 
     fetchCars();
+  }, []);
+
+  useEffect(() => {
+    // Auto-scroll to top when component mounts
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   const handleCarClick = (carId: number) => {
@@ -49,13 +76,14 @@ const SpecialVehiclesPage = () => {
 
   return (
     <div className="relative min-h-screen pb-12">
-      <div className="relative z-10">
+      <div ref={sectionRef} className="relative z-10">
         {/* Header section - modified to align image and text vertically */}
         <div className="py-10 md:py-16 bg-gradient-to-b from-gray-800 to-gray-900 rounded-lg mb-8">
           <div className="max-w-6xl mx-auto px-4">
             <div className="flex flex-col md:flex-row items-center justify-between">
               {/* Special vehicle image - adjusted container */}
-              <div className="w-full md:w-2/5 order-2 md:order-1 flex justify-center items-center mb-8 md:mb-0">
+              <div className={`w-full md:w-2/5 order-2 md:order-1 flex justify-center items-center mb-8 md:mb-0 transform transition-all duration-1000 ease-out
+                ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-16 opacity-0'}`}>
                 <img 
                   src="/src/assets/tracktor.webp" 
                   alt="Декоративное изображение спецтехники" 
@@ -65,7 +93,8 @@ const SpecialVehiclesPage = () => {
               </div>
               
               {/* Text content - now vertically centered */}
-              <div className="w-full md:w-3/5 order-1 md:order-2 text-center md:text-left flex flex-col justify-center">
+              <div className={`w-full md:w-3/5 order-1 md:order-2 text-center md:text-left flex flex-col justify-center transform transition-all duration-1000 ease-out
+                ${isVisible ? 'translate-x-0 opacity-100' : 'translate-x-16 opacity-0'}`}>
                 <h1 className="text-3xl md:text-5xl font-bold text-gray-100 mb-4" style={{ filter: 'drop-shadow(0 10px 15px rgba(0, 0, 0, 0.3))' }}>
                   Спецтехника
                 </h1>
@@ -122,12 +151,15 @@ const SpecialVehiclesPage = () => {
         )}
 
         {!isLoading && !error && cars.length > 0 && (
-          <div className="max-w-7xl mx-auto px-4">
+          <div className={`max-w-7xl mx-auto px-4 transform transition-all duration-1000 delay-300 ease-out
+            ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0'}`}>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-              {cars.map(car => (
+              {cars.map((car, index) => (
                 <div 
                   key={car.id} 
-                  className="bg-gray-800/90 rounded-xl overflow-hidden border border-gray-700 shadow-xl hover:shadow-blue-900/20 transition-all duration-300 hover:border-gray-600 cursor-pointer transform hover:-translate-y-1"
+                  className={`bg-gray-800/90 rounded-xl overflow-hidden border border-gray-700 shadow-xl hover:shadow-blue-900/20 transition-all duration-500 hover:border-gray-600 cursor-pointer transform hover:-translate-y-1
+                    ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
+                  style={{ transitionDelay: `${300 + index * 100}ms` }}
                   onClick={() => handleCarClick(car.id!)}
                   onMouseEnter={() => handleMouseEnter(car.id!)}
                   onMouseLeave={handleMouseLeave}
