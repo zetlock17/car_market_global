@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import AddReview from './AddReview';
 import DeleteReview from './DeleteReview';
 import AddCar from './AddCar';
+import DeleteCar from './DeleteCar';
 
 const AdminPanel = () => {
   const navigate = useNavigate();
@@ -10,6 +11,7 @@ const AdminPanel = () => {
   const [isAddReviewVisible, setIsAddReviewVisible] = useState<boolean>(false);
   const [isDeleteReviewVisible, setIsDeleteReviewVisible] = useState<boolean>(false);
   const [isAddCarVisible, setIsAddCarVisible] = useState<boolean>(false);
+  const [isDeleteCarVisible, setIsDeleteCarVisible] = useState<boolean>(false);
 
   const handleLogout = () => {
     localStorage.removeItem('authToken');
@@ -46,9 +48,20 @@ const AdminPanel = () => {
         <div className="mb-8">
           <h3
             className="text-xl font-semibold text-gray-200 mb-4 cursor-pointer hover:text-blue-400 transition-colors flex justify-between items-center"
+            onClick={() => setIsDeleteCarVisible(!isDeleteCarVisible)}
+          >
+            <span>Удалить автомобиль</span>
+            <span>{isDeleteCarVisible ? '▲' : '▼'}</span>
+          </h3>
+          {isDeleteCarVisible && <DeleteCar />}
+        </div>
+
+        <div className="mb-8">
+          <h3
+            className="text-xl font-semibold text-gray-200 mb-4 cursor-pointer hover:text-blue-400 transition-colors flex justify-between items-center"
             onClick={() => setIsAddReviewVisible(!isAddReviewVisible)}
           >
-            <span>Добавить новый отзыв</span>
+            <span>Добавить отзыв</span>
             <span>{isAddReviewVisible ? '▲' : '▼'}</span>
           </h3>
           {isAddReviewVisible && <AddReview />}
@@ -59,7 +72,7 @@ const AdminPanel = () => {
             className="text-xl font-semibold text-gray-200 mb-4 cursor-pointer hover:text-blue-400 transition-colors flex justify-between items-center"
             onClick={() => setIsDeleteReviewVisible(!isDeleteReviewVisible)}
           >
-            <span>Удалить существующий отзыв</span>
+            <span>Удалить отзыв</span>
             <span>{isDeleteReviewVisible ? '▲' : '▼'}</span> 
           </h3>
           {isDeleteReviewVisible && <DeleteReview />}
