@@ -39,7 +39,7 @@ const ContactBlock = () => {
       description: 'Напишите нам на электронную почту',
       link: 'mailto:info@carmarketglobal.com',
       text: 'info@carmarketglobal.com',
-      delay: 200
+      delay: 0
     },
     {
       type: 'telegram',
@@ -47,7 +47,7 @@ const ContactBlock = () => {
       description: 'Наш телеграм-канал',
       link: 'https://t.me/your_telegram_username',
       text: 'Перейти в Telegram',
-      delay: 400
+      delay: 0
     },
   ];
 
@@ -58,7 +58,7 @@ const ContactBlock = () => {
     >
       <div className="container mx-auto max-w-6xl">
         <h2 
-          className={`text-3xl md:text-4xl font-bold text-center mb-8 text-gray-100 transform transition-all duration-1000 ease-out
+          className={`text-3xl md:text-4xl font-bold text-center mb-8 text-gray-100 transform transition-all duration-500 ease-out
           ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
         >
           Связаться с нами
@@ -71,10 +71,10 @@ const ContactBlock = () => {
               href={contact.link}
               target={contact.type === 'telegram' ? '_blank' : undefined}
               rel={contact.type === 'telegram' ? 'noopener noreferrer' : undefined}
-              className={`block bg-gray-900 rounded-lg border border-gray-700 shadow-lg transition-all duration-700 ease-out
+              className={`block bg-gray-900 rounded-lg border border-gray-700 shadow-lg transition-all duration-300 ease-out
                 hover:bg-gray-800 hover:border-gray-600 transform
                 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0'}`}
-              style={{ transitionDelay: `${500 + contact.delay}ms` }}
+              style={{ transitionDelay: `${50 + contact.delay}ms` }}
             >
               <div className="p-6 flex flex-col items-center">
                 <div className="w-16 h-16 bg-blue-800 rounded-full flex items-center justify-center mb-4">

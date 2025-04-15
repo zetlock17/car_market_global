@@ -358,7 +358,7 @@ const CarPage = () => {
           {/* Contact Information */}
           <div className="bg-blue-900/30 rounded-lg p-4 border border-blue-900/50">
             <h2 className="text-xl font-semibold text-white mb-4">Заинтересовал автомобиль?</h2>
-            <p className="text-gray-300 mb-4">Свяжитесь с нами для получения дополнительной информации и организации просмотра</p>
+            <p className="text-gray-300 mb-4">Свяжитесь с нами для получения дополнительной информации и покупки</p>
             <div className="flex flex-wrap gap-3">
               <a 
                 href="tel:+7XXXXXXXXXX" 

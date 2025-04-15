@@ -5,7 +5,6 @@ const WelcomeBlock = () => {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    // Component is visible on initial load, but still add animation
     setIsVisible(true);
     
     const observer = new IntersectionObserver(
@@ -44,7 +43,7 @@ const WelcomeBlock = () => {
             className={`text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-100 mb-4 leading-tight transform transition-all duration-1000 ease-out
             ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-16 opacity-0'}`}
           >
-            Авто и спецтехника из-за Китая, Кореи, Японии и Европы
+            Авто и спецтехника из Китая, Кореи, Японии и Европы
           </h1>
           <p 
             className={`text-lg sm:text-xl text-gray-300 mb-6 md:mb-8 transform transition-all duration-1000 delay-300 ease-out

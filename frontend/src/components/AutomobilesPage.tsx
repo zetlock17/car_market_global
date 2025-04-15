@@ -156,9 +156,16 @@ const AutomobilesPage = () => {
               {cars.map((car, index) => (
                 <div 
                   key={car.id} 
-                  className={`bg-gray-800/90 rounded-xl overflow-hidden border border-gray-700 shadow-xl hover:shadow-blue-900/20 transition-all duration-500 hover:border-gray-600 cursor-pointer transform hover:-translate-y-1
+                  className={`bg-gray-800/90 rounded-xl overflow-hidden border border-gray-700 shadow-xl group
+                    hover:shadow-blue-900/20 hover:border-gray-600 cursor-pointer transform 
+                    hover:-translate-y-1 hover:transition-transform hover:duration-300 hover:delay-0
                     ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
-                  style={{ transitionDelay: `${300 + index * 100}ms` }}
+                  style={{ 
+                    transitionProperty: 'transform, opacity',
+                    transitionDuration: '500ms',
+                    transitionTimingFunction: 'ease-out',
+                    transitionDelay: `0ms` 
+                  }}
                   onClick={() => handleCarClick(car.id!)}
                   onMouseEnter={() => handleMouseEnter(car.id!)}
                   onMouseLeave={handleMouseLeave}
@@ -170,7 +177,7 @@ const AutomobilesPage = () => {
                         <img 
                           src={car.photos.find(p => p.is_primary)?.src || car.photos[0].src} 
                           alt={`${car.brand} ${car.model}`} 
-                          className={`w-full h-full object-cover transition-opacity duration-300 ${hoveredCarId === car.id ? 'opacity-0' : 'opacity-100'}`}
+                          className={`w-full h-full object-cover transition-opacity duration-300 delay-0 ${hoveredCarId === car.id && car.photos.length > 1 ? 'opacity-0' : 'opacity-100'}`}
                           loading="lazy"
                         />
                         {/* Secondary photo - shown when hovered */}
@@ -178,7 +185,7 @@ const AutomobilesPage = () => {
                           <img 
                             src={car.photos.find(p => !p.is_primary)?.src || car.photos[1].src} 
                             alt={`${car.brand} ${car.model} - вид 2`} 
-                            className={`w-full h-full object-cover absolute inset-0 transition-opacity duration-300 ${hoveredCarId === car.id ? 'opacity-100' : 'opacity-0'}`}
+                            className={`w-full h-full object-cover absolute inset-0 transition-opacity duration-300 delay-0 ${hoveredCarId === car.id ? 'opacity-100' : 'opacity-0'}`}
                             loading="lazy"
                           />
                         )}
