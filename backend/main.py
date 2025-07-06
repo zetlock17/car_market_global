@@ -66,6 +66,16 @@ def init_db():
             FOREIGN KEY (car_id) REFERENCES cars (id) ON DELETE CASCADE
         )
     ''')
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS callbacks (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            model TEXT,
+            contact_method TEXT NOT NULL CHECK(contact_method IN ('phone', 'whatsapp', 'telegram')),
+            phone TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    ''')
     conn.commit()
     conn.close()
     print("Database initialized and tables ensured.")
@@ -108,6 +118,16 @@ class Car(CarBase):
     photos: List[CarPhoto] = []
 
 class CarResponse(Car):
+    created_at: str
+
+class CallbackRequest(BaseModel):
+    name: str
+    model: Optional[str] = None
+    contact_method: str
+    phone: str
+
+class Callback(CallbackRequest):
+    id: int
     created_at: str
 
 app = FastAPI()
@@ -491,3 +511,76 @@ async def delete_car(car_id: int, token: str = Depends(verify_token_header)):
         raise HTTPException(status_code=500, detail=f"Could not delete car: {str(e)}")
     finally:
         conn.close()
+
+# Callback endpoints
+@app.post("/callbacks", response_model=Callback, status_code=status.HTTP_201_CREATED)
+async def create_callback(callback_request: CallbackRequest):
+    if callback_request.contact_method not in ['phone', 'whatsapp', 'telegram']:
+        raise HTTPException(status_code=400, detail="Invalid contact method")
+    
+    try:
+        conn = sqlite3.connect(DATABASE)
+        cursor = conn.cursor()
+        cursor.execute(
+            "INSERT INTO callbacks (name, model, contact_method, phone) VALUES (?, ?, ?, ?)",
+            (callback_request.name, callback_request.model, callback_request.contact_method, callback_request.phone)
+        )
+        conn.commit()
+        callback_id = cursor.lastrowid
+        
+        # Get the created callback with timestamp
+        cursor.execute("SELECT * FROM callbacks WHERE id = ?", (callback_id,))
+        row = cursor.fetchone()
+        conn.close()
+        
+        if row:
+            return Callback(
+                id=row[0],
+                name=row[1],
+                model=row[2],
+                contact_method=row[3],
+                phone=row[4],
+                created_at=row[5]
+            )
+        else:
+            raise HTTPException(status_code=500, detail="Could not retrieve created callback")
+    
+    except Exception as e:
+        print(f"Error creating callback: {e}")
+        raise HTTPException(status_code=500, detail=f"Could not create callback: {str(e)}")
+
+@app.get("/callbacks", response_model=List[Callback])
+async def get_callbacks(token: str = Depends(verify_token_header)):
+    try:
+        conn = sqlite3.connect(DATABASE)
+        conn.row_factory = sqlite3.Row
+        cursor = conn.cursor()
+        cursor.execute("SELECT * FROM callbacks ORDER BY created_at DESC")
+        callbacks_data = cursor.fetchall()
+        conn.close()
+        
+        callbacks = [Callback(**row) for row in callbacks_data]
+        return callbacks
+    except Exception as e:
+        print(f"Error fetching callbacks: {e}")
+        raise HTTPException(status_code=500, detail="Could not fetch callbacks")
+
+@app.delete("/callbacks/{callback_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_callback(callback_id: int, token: str = Depends(verify_token_header)):
+    try:
+        conn = sqlite3.connect(DATABASE)
+        cursor = conn.cursor()
+        cursor.execute("DELETE FROM callbacks WHERE id = ?", (callback_id,))
+        
+        if cursor.rowcount == 0:
+            conn.close()
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Callback not found")
+        
+        conn.commit()
+        conn.close()
+        print(f"Callback deleted: ID={callback_id}")
+        return None
+    
+    except Exception as e:
+        print(f"Error deleting callback: {e}")
+        raise HTTPException(status_code=500, detail=f"Could not delete callback: {str(e)}")

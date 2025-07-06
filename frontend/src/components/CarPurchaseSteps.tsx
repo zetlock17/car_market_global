@@ -5,6 +5,7 @@ import CarPurchaseStep3 from './CarPurchaseStep3';
 import CarPurchaseStep4 from './CarPurchaseStep4';
 import CarPurchaseStep5 from './CarPurchaseStep5';
 import CarPurchaseStep6 from './CarPurchaseStep6';
+import CarPurchaseStep7 from './CarPurchaseStep7';
 
 type Step = {
   id: number;
@@ -17,9 +18,12 @@ const CarPurchaseSteps = () => {
   const [activeStep, setActiveStep] = useState<number>(0);
   const [touchStart, setTouchStart] = useState<number>(0);
   const [touchEnd, setTouchEnd] = useState<number>(0);
+  const [touchStartY, setTouchStartY] = useState<number>(0);
+  const [touchEndY, setTouchEndY] = useState<number>(0);
   const [animating, setAnimating] = useState<boolean>(false);
   const [hasTouchScreen, setHasTouchScreen] = useState<boolean>(false);
   const [isVisible, setIsVisible] = useState<boolean>(false);
+  const [lastScrollTime, setLastScrollTime] = useState<number>(0);
   const carouselRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -55,56 +59,95 @@ const CarPurchaseSteps = () => {
   const steps: Step[] = [
     {
       id: 1,
-      title: 'Выбор автомобиля',
+      title: 'Анализ рынка',
       component: <CarPurchaseStep1 />,
-      icon: '🚗'
+      icon: '📊'
     },
     {
       id: 2,
-      title: 'Расчет стоимости',
+      title: 'Договор',
       component: <CarPurchaseStep2 />,
-      icon: '💰'
+      icon: '🤝'
     },
     {
       id: 3,
-      title: 'Документы',
+      title: 'Предоплата',
       component: <CarPurchaseStep3 />,
-      icon: '📄'
+      icon: '💰'
     },
     {
       id: 4,
-      title: 'Оплата',
+      title: 'Осмотр',
       component: <CarPurchaseStep4 />,
-      icon: '💳'
+      icon: '👀'
     },
     {
       id: 5,
-      title: 'Доставка',
+      title: 'Покупка',
       component: <CarPurchaseStep5 />,
-      icon: '🚚'
+      icon: '🛒'
     },
     {
       id: 6,
-      title: 'Получение',
+      title: 'Таможенное оформление',
       component: <CarPurchaseStep6 />,
-      icon: '🔑'
+      icon: '🛃'
+    },
+    {
+      id: 7,
+      title: 'Доставка',
+      component: <CarPurchaseStep7 />,
+      icon: '🚚'
     }
   ];
 
   const handleTouchStart = (e: TouchEvent) => {
     setTouchStart(e.targetTouches[0].clientX);
+    setTouchStartY(e.targetTouches[0].clientY);
   };
 
   const handleTouchMove = (e: TouchEvent) => {
     setTouchEnd(e.targetTouches[0].clientX);
+    setTouchEndY(e.targetTouches[0].clientY);
   };
 
   const handleTouchEnd = () => {
-    if (touchStart - touchEnd > 75) {
-      goToStep(Math.min(activeStep + 1, steps.length - 1));
+    const horizontalDistance = touchStart - touchEnd;
+    const verticalDistance = touchStartY - touchEndY;
+    
+    // Определяем, какое движение больше - горизонтальное или вертикальное
+    if (Math.abs(horizontalDistance) > Math.abs(verticalDistance)) {
+      // Горизонтальный свайп
+      if (horizontalDistance > 75) {
+        goToStep(Math.min(activeStep + 1, steps.length - 1));
+      } else if (horizontalDistance < -75) {
+        goToStep(Math.max(activeStep - 1, 0));
+      }
+    } else {
+      // Вертикальный свайп
+      if (verticalDistance > 75) {
+        // Свайп вверх - предыдущий этап
+        goToStep(Math.max(activeStep - 1, 0));
+      } else if (verticalDistance < -75) {
+        // Свайп вниз - следующий этап
+        goToStep(Math.min(activeStep + 1, steps.length - 1));
+      }
     }
+  };
 
-    if (touchStart - touchEnd < -75) {
+  const handleWheel = (e: React.WheelEvent) => {
+    e.preventDefault();
+    
+    const now = Date.now();
+    if (now - lastScrollTime < 300) return; // Ограничиваем частоту прокрутки
+    
+    setLastScrollTime(now);
+    
+    if (e.deltaY > 0) {
+      // Прокрутка вниз - следующий этап
+      goToStep(Math.min(activeStep + 1, steps.length - 1));
+    } else {
+      // Прокрутка вверх - предыдущий этап
       goToStep(Math.max(activeStep - 1, 0));
     }
   };
@@ -148,9 +191,21 @@ const CarPurchaseSteps = () => {
         </p>
 
         <div 
-          className={`hidden md:grid grid-cols-6 gap-4 mb-8 transform transition-all duration-1000 delay-500 ease-out
+          className={`md:hidden text-center mb-6 transform transition-all duration-700 delay-400 ease-out
+          ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}
+        >
+          <p className="text-gray-400 text-sm">
+            💡 Свайп или прокрутка для перехода между этапами
+          </p>
+        </div>
+
+        <div 
+          className={`hidden md:block mb-8 transform transition-all duration-1000 delay-500 ease-out overflow-x-auto scrollbar-hide
           ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-16 opacity-0'}`}
         >
+          <div className="grid grid-cols-7 gap-4 pb-2 min-w-max"
+               style={{ gridTemplateColumns: 'repeat(7, minmax(150px, 1fr))' }}
+          >
           {steps.map((step, index) => (
             <button
               key={step.id}
@@ -158,7 +213,7 @@ const CarPurchaseSteps = () => {
               disabled={animating}
               className={`
                 py-4 px-2 flex flex-col items-center justify-center rounded-lg 
-                transition-transform transition-colors duration-300 border relative overflow-hidden
+                transition-all duration-300 border relative overflow-hidden
                 ${activeStep === index 
                   ? 'bg-blue-800 border-blue-600 shadow-lg scale-105' 
                   : 'bg-gray-800 border-gray-700 hover:bg-gray-700'}
@@ -171,11 +226,11 @@ const CarPurchaseSteps = () => {
                   : `translateX(${index % 2 === 0 ? '-' : ''}20px) translateY(20px)`
               }}
             >
-              <div className={`absolute -right-0 -bottom-6 opacity-20 transition-transform transition-opacity duration-300 ease-in-out
+              <div className={`absolute -right-0 -bottom-6 opacity-20 transition-all duration-300 ease-in-out
                 ${activeStep === index 
                 ? 'opacity-90 scale-110' 
                 : 'scale-100'}`}>
-                <span className={`font-bold text-[80px] transition-colors transition-transform duration-200
+                <span className={`font-bold text-[80px] transition-all duration-200
                 ${activeStep === index 
                 ? 'transform scale-110 text-blue-400'  
                 : 'text-white'}`}>
@@ -190,6 +245,7 @@ const CarPurchaseSteps = () => {
               </div>
             </button>
           ))}
+          </div>
         </div>
 
         <div 
@@ -218,13 +274,14 @@ const CarPurchaseSteps = () => {
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
+          onWheel={handleWheel}
           style={{ minHeight: '350px' }}
         >
           {steps.map((step, index) => (
             <div 
               key={step.id} 
               className={`absolute top-0 left-0 w-full p-6 bg-gray-800 border border-gray-700 rounded-lg
-                transition-transform transition-opacity duration-200 ease-out
+                transition-all duration-200 ease-out
                 ${activeStep === index 
                   ? 'opacity-100 translate-x-0 z-10 scale-100' 
                   : activeStep > index 

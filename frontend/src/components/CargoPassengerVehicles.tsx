@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getCars, Car } from '../services/carService';
+import CallToUs from './CallToUs';
 
 const CargoPassengerVehicles = () => {
   const [cars, setCars] = useState<Car[]>([]);
@@ -125,26 +126,10 @@ const CargoPassengerVehicles = () => {
 
         {!isLoading && !error && cars.length === 0 && (
           <div className="max-w-4xl mx-auto px-4">
-            <div className="text-center py-8">
+            <div className="text-center py-8 space-y-16">
               <p className="text-xl text-gray-400">На данный момент нет доступного грузопассажирского транспорта</p>
-              {/* <p className="text-gray-500 mt-2 mb-8">Мы постоянно обновляем наш ассортимент. Загляните позже или свяжитесь с нами для уточнения информации</p> */}
               
-              {/* Contact Information */}
-              <div className="bg-blue-900/30 rounded-lg p-6 border border-blue-900/50 mt-8 text-left max-w-2xl mx-auto">
-                <h2 className="text-xl font-semibold text-white mb-4">Нужен грузопассажирский транспорт?</h2>
-                <p className="text-gray-300 mb-4">Свяжитесь с нами для получения информации о предстоящих поступлениях или индивидуальном заказе</p>
-                <div className="flex flex-wrap gap-3">
-                  <a 
-                    href="tel:+7XXXXXXXXXX" 
-                    className="bg-blue-800 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center"
-                  >
-                    <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
-                    Позвонить
-                  </a>
-                </div>
-              </div>
+              <CallToUs />
             </div>
           </div>
         )}

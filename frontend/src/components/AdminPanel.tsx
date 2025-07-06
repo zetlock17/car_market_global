@@ -4,6 +4,7 @@ import AddReview from './AddReview';
 import DeleteReview from './DeleteReview';
 import AddCar from './AddCar';
 import DeleteCar from './DeleteCar';
+import CallbackList from './CallbackList';
 
 const AdminPanel = () => {
   const navigate = useNavigate();
@@ -12,6 +13,7 @@ const AdminPanel = () => {
   const [isDeleteReviewVisible, setIsDeleteReviewVisible] = useState<boolean>(false);
   const [isAddCarVisible, setIsAddCarVisible] = useState<boolean>(false);
   const [isDeleteCarVisible, setIsDeleteCarVisible] = useState<boolean>(false);
+  const [isCallbackListVisible, setIsCallbackListVisible] = useState<boolean>(false);
 
   const handleLogout = () => {
     localStorage.removeItem('authToken');
@@ -32,6 +34,17 @@ const AdminPanel = () => {
           >
             Выйти
           </button>
+        </div>
+
+        <div className="mb-8">
+          <h3
+            className="text-xl font-semibold text-gray-200 mb-4 cursor-pointer hover:text-blue-400 transition-colors flex justify-between items-center"
+            onClick={() => setIsCallbackListVisible(!isCallbackListVisible)}
+          >
+            <span>Заявки на обратную связь</span>
+            <span>{isCallbackListVisible ? '▲' : '▼'}</span>
+          </h3>
+          {isCallbackListVisible && <CallbackList />}
         </div>
 
         <div className="mb-8">

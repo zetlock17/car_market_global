@@ -1,8 +1,18 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const WelcomeBlock = () => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+
+  const scrollToCallToUs = () => {
+    const callToUsElement = document.getElementById('call-to-us');
+    if (callToUsElement) {
+      callToUsElement.scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  };
 
   useEffect(() => {
     setIsVisible(true);
@@ -52,6 +62,7 @@ const WelcomeBlock = () => {
             Немного информации о компании
           </p>
           <button 
+            onClick={scrollToCallToUs}
             className={`w-full sm:w-auto bg-blue-800 hover:bg-blue-900 text-gray-100 font-medium py-2 sm:py-3 px-6 sm:px-8 rounded-lg transition-all duration-1000 delay-500 ease-out
             ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}
           >

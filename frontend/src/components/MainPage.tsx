@@ -1,8 +1,9 @@
 import WelcomeBlock from './WelcomeBlock';
 import CategoryBlock from './CategoryBlock';
 import CarPurchaseSteps from './CarPurchaseSteps';
-import ContactBlock from './ContactBlock';
+// import ContactBlock from './ContactBlock';
 import ReviewsBlock from './ReviewsBlock';
+import CallToUs from './CallToUs';
 
 const MainPage = () => {
   return (
@@ -10,8 +11,9 @@ const MainPage = () => {
       <WelcomeBlock />
       <CategoryBlock />
       <CarPurchaseSteps />
+      <CallToUs />
       <ReviewsBlock />
-      <ContactBlock />
+      {/* <ContactBlock /> */}
     </div>
   );
 };

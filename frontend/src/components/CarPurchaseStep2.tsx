@@ -1,8 +1,11 @@
-import React from 'react'
-
 const CarPurchaseStep2 = () => {
   return (
-    <div>CarPurchaseStep2</div>
+    <div>
+      <h2 className='mb-2 text-3xl font-bold hidden md:block'>Договор</h2>
+      <p className='text-xl'>
+        Заключаем договор, в котором будут прописаны все желаемые вами характеристики автомобиля, закреплен окончательный бюджет и указаны другие важные положения, гарантирующие безопасность и прозрачность сделки
+      </p>
+    </div>
   )
 }
 

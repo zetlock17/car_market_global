@@ -1,8 +1,11 @@
-import React from 'react'
-
 const CarPurchaseStep4 = () => {
   return (
-    <div>CarPurchaseStep4</div>
+    <div>
+      <h2 className='mb-2 text-3xl font-bold hidden md:block'>Осмотр</h2>
+      <p className='text-xl'>
+        Наши специалисты в Китае выезжают на осмотр заинтересовавшего вас варианта, чтобы детально оценить состояние автомобиля и сделать дополнительно фото и видеоопись.
+      </p>
+    </div>
   )
 }
 
