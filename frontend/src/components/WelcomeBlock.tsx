@@ -56,10 +56,11 @@ const WelcomeBlock = () => {
             Авто и спецтехника из Китая, Кореи, Японии и Европы
           </h1>
           <p 
-            className={`text-lg sm:text-xl text-gray-300 mb-6 md:mb-8 transform transition-all duration-1000 delay-300 ease-out
+            className={`text-lg sm:text-xl w-full sm:w-1/2 text-gray-300 mb-6 md:mb-8 transform transition-all duration-1000 delay-300 ease-out
             ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-12 opacity-0'}`}
           >
-            Немного информации о компании
+            {/* Немного информации о компании */}
+            Мы - команда профессионалов с многолетним опытом в сфере поставок автомобилей и спецтехники. Наша цель - предоставить вам качественный сервис и широкий выбор транспортных средств.
           </p>
           <button 
             onClick={scrollToCallToUs}
@@ -71,16 +72,35 @@ const WelcomeBlock = () => {
         </header>
         
         <div className="mt-10 md:mt-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
-          {[0, 1, 2].map((index) => (
-            <div 
-              key={index}
-              className={`bg-gray-800 bg-opacity-75 p-4 sm:p-6 rounded-lg shadow-md text-center border border-gray-800 transform transition-all duration-1000 ease-out
-              ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
-              style={{ transitionDelay: `${700 + index * 200}ms` }}
-            >
-              <p className="text-base sm:text-lg font-semibold text-gray-200">Факты и статистика</p>
-            </div>
-          ))}
+          <div 
+            className={`bg-gray-800 bg-opacity-75 p-4 sm:p-6 rounded-lg shadow-md text-center border border-gray-800 transform transition-all duration-1000 ease-out
+            ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
+            style={{ transitionDelay: '700ms' }}
+          >
+            <div className="text-3xl font-bold mb-2">500+</div>
+            <p className="text-base sm:text-lg font-semibold text-gray-200">Автомобилей поставлено</p>
+            <p className="text-sm text-gray-400 mt-1">За последний год</p>
+          </div>
+          
+          <div 
+            className={`bg-gray-800 bg-opacity-75 p-4 sm:p-6 rounded-lg shadow-md text-center border border-gray-800 transform transition-all duration-1000 ease-out
+            ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
+            style={{ transitionDelay: '900ms' }}
+          >
+            <div className="text-3xl font-bold mb-2">10+</div>
+            <p className="text-base sm:text-lg font-semibold text-gray-200">Лет на рынке</p>
+            <p className="text-sm text-gray-400 mt-1">Опыт и надежность</p>
+          </div>
+          
+          <div 
+            className={`bg-gray-800 bg-opacity-75 p-4 sm:p-6 rounded-lg shadow-md text-center border border-gray-800 transform transition-all duration-1000 ease-out
+            ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
+            style={{ transitionDelay: '1100ms' }}
+          >
+            <div className="text-3xl font-bold mb-2">98%</div>
+            <p className="text-base sm:text-lg font-semibold text-gray-200">Довольных клиентов</p>
+            <p className="text-sm text-gray-400 mt-1">Положительные отзывы</p>
+          </div>
         </div>
       </div>
     </section>

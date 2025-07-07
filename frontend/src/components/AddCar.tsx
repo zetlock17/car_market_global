@@ -15,6 +15,14 @@ const currencies = [
   { value: 'euro', label: 'Евро' }
 ];
 
+const countries = [
+  { value: 'Япония', label: 'Япония' },
+  { value: 'Китай', label: 'Китай' },
+  { value: 'Корея', label: 'Корея' },
+  { value: 'Германия', label: 'Германия' },
+  { value: 'custom', label: 'Другая (указать)' }
+];
+
 const AddCar = () => {
   // Form state
   const [carType, setCarType] = useState('automobile');
@@ -29,6 +37,8 @@ const AddCar = () => {
   const [currency, setCurrency] = useState('');
   const [exchangeRate, setExchangeRate] = useState<number | ''>('');
   const [description, setDescription] = useState('');
+  const [country, setCountry] = useState('');
+  const [customCountry, setCustomCountry] = useState('');
   const [photos, setPhotos] = useState<FileList | null>(null);
 
   // UI state
@@ -232,6 +242,10 @@ const AddCar = () => {
     if (exchangeRate !== '') formData.append('exchange_rate', exchangeRate.toString());
     if (description) formData.append('description', description);
     
+    // Add country to form data
+    const finalCountry = country === 'custom' ? customCountry : country;
+    if (finalCountry) formData.append('country', finalCountry);
+    
     // Append photos if any
     if (photos && photos.length > 0) {
       for (let i = 0; i < photos.length; i++) {
@@ -256,6 +270,8 @@ const AddCar = () => {
       setCurrency('');
       setExchangeRate('');
       setDescription('');
+      setCountry('');
+      setCustomCountry('');
       setPhotos(null);
       setPhotoPreviewUrls([]);
       
@@ -457,6 +473,41 @@ const AddCar = () => {
             placeholder="70.5"
           />
         </div>
+        
+        {/* Country */}
+        <div>
+          <label htmlFor="country" className="block mb-2 text-sm font-medium text-gray-300">
+            Страна
+          </label>
+          <select
+            id="country"
+            value={country}
+            onChange={(e) => setCountry(e.target.value)}
+            className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 focus:ring-blue-500 focus:border-blue-500 transition duration-200"
+          >
+            <option value="">Выберите страну</option>
+            {countries.map(countryOption => (
+              <option key={countryOption.value} value={countryOption.value}>{countryOption.label}</option>
+            ))}
+          </select>
+        </div>
+        
+        {/* Custom Country Input - показывается только если выбрано "Другая" */}
+        {country === 'custom' && (
+          <div>
+            <label htmlFor="custom-country" className="block mb-2 text-sm font-medium text-gray-300">
+              Укажите страну
+            </label>
+            <input
+              type="text"
+              id="custom-country"
+              value={customCountry}
+              onChange={(e) => setCustomCountry(e.target.value)}
+              className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 focus:ring-blue-500 focus:border-blue-500 transition duration-200"
+              placeholder="Введите название страны"
+            />
+          </div>
+        )}
       </div>
       
       {/* Description */}

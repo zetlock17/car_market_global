@@ -23,9 +23,12 @@ const CarPurchaseSteps = () => {
   const [animating, setAnimating] = useState<boolean>(false);
   const [hasTouchScreen, setHasTouchScreen] = useState<boolean>(false);
   const [isVisible, setIsVisible] = useState<boolean>(false);
-  const [lastScrollTime, setLastScrollTime] = useState<number>(0);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
+  const [startX, setStartX] = useState<number>(0);
+  const [scrollLeft, setScrollLeft] = useState<number>(0);
   const carouselRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const detectTouch = () => {
@@ -135,23 +138,6 @@ const CarPurchaseSteps = () => {
     }
   };
 
-  const handleWheel = (e: React.WheelEvent) => {
-    e.preventDefault();
-    
-    const now = Date.now();
-    if (now - lastScrollTime < 300) return; // Ограничиваем частоту прокрутки
-    
-    setLastScrollTime(now);
-    
-    if (e.deltaY > 0) {
-      // Прокрутка вниз - следующий этап
-      goToStep(Math.min(activeStep + 1, steps.length - 1));
-    } else {
-      // Прокрутка вверх - предыдущий этап
-      goToStep(Math.max(activeStep - 1, 0));
-    }
-  };
-
   const goToStep = (index: number): void => {
     if (animating || index === activeStep) return;
 
@@ -169,6 +155,44 @@ const CarPurchaseSteps = () => {
 
   const goToNextStep = () => {
     goToStep(Math.min(activeStep + 1, steps.length - 1));
+  };
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    
+    setIsDragging(true);
+    setStartX(e.pageX - container.offsetLeft);
+    setScrollLeft(container.scrollLeft);
+    container.style.cursor = 'grabbing';
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging) return;
+    
+    e.preventDefault();
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    
+    const x = e.pageX - container.offsetLeft;
+    const walk = (x - startX) * 2; // Multiply by 2 for faster scrolling
+    container.scrollLeft = scrollLeft - walk;
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+    const container = scrollContainerRef.current;
+    if (container) {
+      container.style.cursor = 'grab';
+    }
+  };
+
+  const handleMouseLeave = () => {
+    setIsDragging(false);
+    const container = scrollContainerRef.current;
+    if (container) {
+      container.style.cursor = 'grab';
+    }
   };
 
   return (
@@ -200,8 +224,17 @@ const CarPurchaseSteps = () => {
         </div>
 
         <div 
-          className={`hidden md:block mb-8 transform transition-all duration-1000 delay-500 ease-out overflow-x-auto scrollbar-hide
+          ref={scrollContainerRef}
+          className={`hidden md:block mb-8 transform transition-all duration-1000 delay-500 ease-out overflow-x-auto scrollbar-hide select-none
           ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-16 opacity-0'}`}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUp}
+          onMouseLeave={handleMouseLeave}
+          style={{ 
+            scrollBehavior: isDragging ? 'auto' : 'smooth',
+            cursor: 'grab'
+          }}
         >
           <div className="grid grid-cols-7 gap-4 pb-2 min-w-max"
                style={{ gridTemplateColumns: 'repeat(7, minmax(150px, 1fr))' }}
@@ -274,7 +307,6 @@ const CarPurchaseSteps = () => {
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
-          onWheel={handleWheel}
           style={{ minHeight: '350px' }}
         >
           {steps.map((step, index) => (

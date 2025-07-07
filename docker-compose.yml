@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  car-market:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ADMIN_PASSWORD=your_admin_password_here
+    volumes:
+      - ./backend/car_market.db:/app/car_market.db
+      - ./backend/uploads:/app/uploads
+    restart: unless-stopped

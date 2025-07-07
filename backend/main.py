@@ -54,6 +54,7 @@ def init_db():
             currency TEXT CHECK(currency IN ('yuan', 'yen', 'won', 'dollar', 'euro')),
             exchange_rate REAL,
             description TEXT,
+            country TEXT DEFAULT 'Не указана',
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     ''')
@@ -112,6 +113,7 @@ class CarBase(BaseModel):
     currency: Optional[str] = None
     exchange_rate: Optional[float] = None
     description: Optional[str] = None
+    country: Optional[str] = None
 
 class Car(CarBase):
     id: int
@@ -148,6 +150,13 @@ app.add_middleware(
 )
 
 app.mount(f"/{UPLOAD_DIR}", StaticFiles(directory=UPLOAD_DIR), name="uploads")
+
+# Mount frontend static files
+try:
+    app.mount("/", StaticFiles(directory="../frontend/dist", html=True), name="frontend")
+except RuntimeError:
+    print("Frontend dist directory not found. Please build the frontend first.")
+    pass
 
 async def verify_token_header(authorization: Optional[str] = Header(None)):
     if authorization is None:
@@ -337,6 +346,7 @@ async def add_car(
     currency: Optional[str] = Form(None),
     exchange_rate: Optional[float] = Form(None),
     description: Optional[str] = Form(None),
+    country: Optional[str] = Form(None),
     photos: List[UploadFile] = File([]),  # Changed from None to empty list
     token: str = Depends(verify_token_header)
 ):
@@ -353,10 +363,10 @@ async def add_car(
     try:
         cursor.execute(
             """INSERT INTO cars (car_type, brand, model, production_date, mileage, 
-            transmission, engine, price_rub, price_foreign, currency, exchange_rate, description) 
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            transmission, engine, price_rub, price_foreign, currency, exchange_rate, description, country) 
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (car_type, brand, model, production_date, mileage, transmission, engine, price_rub, 
-             price_foreign, currency, exchange_rate, description)
+             price_foreign, currency, exchange_rate, description, country)
         )
         car_id = cursor.lastrowid
         
@@ -401,6 +411,7 @@ async def add_car(
             currency=currency,
             exchange_rate=exchange_rate,
             description=description,
+            country=country,
             photos=car_photos
         )
         
@@ -584,3 +595,8 @@ async def delete_callback(callback_id: int, token: str = Depends(verify_token_he
     except Exception as e:
         print(f"Error deleting callback: {e}")
         raise HTTPException(status_code=500, detail=f"Could not delete callback: {str(e)}")
+
+if __name__ == "__main__":
+    import uvicorn
+    init_db()
+    uvicorn.run(app, host="0.0.0.0", port=8000)
