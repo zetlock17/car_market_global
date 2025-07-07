@@ -136,8 +136,11 @@ app = FastAPI()
 
 origins = [
     "*",  # Allows all origins
+    "http://localhost:5173",  # Vite dev server
+    "http://127.0.0.1:5173",  # Vite dev server alternative
+    "http://82.202.131.148:5173",  # Your server IP with Vite port
+    "http://82.202.131.148:8000",  # Your server IP with backend port
     # Add specific origins in production, e.g.:
-    # "http://localhost:5173", # Vite dev server
     # "http://your-frontend-domain.com",
 ]
 
@@ -150,13 +153,6 @@ app.add_middleware(
 )
 
 app.mount(f"/{UPLOAD_DIR}", StaticFiles(directory=UPLOAD_DIR), name="uploads")
-
-# Mount frontend static files
-try:
-    app.mount("/", StaticFiles(directory="../frontend/dist", html=True), name="frontend")
-except RuntimeError:
-    print("Frontend dist directory not found. Please build the frontend first.")
-    pass
 
 async def verify_token_header(authorization: Optional[str] = Header(None)):
     if authorization is None:
@@ -206,6 +202,14 @@ async def startup_event():
 @app.get("/")
 async def read_root():
     return {"message": "Hello World from Car Market Global API"}
+
+@app.get("/health")
+async def health_check():
+    return {
+        "status": "healthy",
+        "message": "Car Market Global API is running",
+        "timestamp": "2025-07-07"
+    }
 
 @app.post("/login")
 async def login(login_request: LoginRequest):
@@ -595,6 +599,13 @@ async def delete_callback(callback_id: int, token: str = Depends(verify_token_he
     except Exception as e:
         print(f"Error deleting callback: {e}")
         raise HTTPException(status_code=500, detail=f"Could not delete callback: {str(e)}")
+
+# Mount frontend static files AFTER all API routes
+try:
+    app.mount("/", StaticFiles(directory="../frontend/dist", html=True), name="frontend")
+except RuntimeError:
+    print("Frontend dist directory not found. Please build the frontend first.")
+    pass
 
 if __name__ == "__main__":
     import uvicorn
