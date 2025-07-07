@@ -252,7 +252,6 @@ const CarPurchaseSteps = () => {
                   : 'bg-gray-800 border-gray-700 hover:bg-gray-700'}
               `}
               style={{ 
-                transitionDelay: `${500 + index * 100}ms`,
                 opacity: isVisible ? 1 : 0,
                 transform: isVisible 
                   ? 'translateX(0) translateY(0)' 
