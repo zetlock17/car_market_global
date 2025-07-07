@@ -1,13 +1,31 @@
 #!/bin/bash
 
-# Build frontend
-echo "Building frontend..."
+# Install dependencies
+echo "Installing frontend dependencies..."
 cd frontend
 npm install
-npm run dev
 
-# Start backend
-echo "Starting backend server..."
+echo "Installing backend dependencies..."
 cd ../backend
 pip install -r requirements.txt
-python main.py
+
+# Start backend in background
+echo "Starting backend server in development mode..."
+python main.py &
+BACKEND_PID=$!
+
+# Start frontend in development mode
+echo "Starting frontend development server..."
+cd ../frontend
+npm run dev &
+FRONTEND_PID=$!
+
+echo "Both servers are running:"
+echo "Backend: http://localhost:8000"
+echo "Frontend: http://localhost:5173"
+echo ""
+echo "Press Ctrl+C to stop both servers"
+
+# Wait for user input to stop
+trap 'kill $BACKEND_PID $FRONTEND_PID; exit' INT
+wait
