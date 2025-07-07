@@ -16,13 +16,11 @@ apiClient.interceptors.request.use(
     const token = localStorage.getItem('authToken');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
+      
+      if (config.data instanceof FormData) {
+        delete config.headers['Content-Type'];
+      }
     }
-    
-    // Remove Content-Type for FormData to let browser set it with boundary
-    if (config.data instanceof FormData) {
-      delete config.headers['Content-Type'];
-    }
-    
     console.log('API Request:', config.method?.toUpperCase(), config.url);
     return config;
   },
