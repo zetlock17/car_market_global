@@ -4,7 +4,7 @@
 echo "Building frontend..."
 cd frontend
 npm install
-npm run build
+npm run dev
 
 # Start backend
 echo "Starting backend server..."
