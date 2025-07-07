@@ -211,6 +211,20 @@ async def health_check():
         "timestamp": "2025-07-07"
     }
 
+@app.post("/test-upload")
+async def test_upload(file: UploadFile = File(...)):
+    """Test endpoint for file upload without authentication"""
+    try:
+        content = await file.read()
+        return {
+            "message": "File upload test successful",
+            "filename": file.filename,
+            "content_type": file.content_type,
+            "size": len(content)
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Upload test failed: {e}")
+
 @app.post("/login")
 async def login(login_request: LoginRequest):
     if login_request.password == ADMIN_PASSWORD:
@@ -253,8 +267,12 @@ async def add_review(
         file_path = os.path.join(REVIEWS_UPLOAD_DIR, safe_filename)
         db_src_path = f"/{REVIEWS_UPLOAD_DIR}/{safe_filename}".replace("\\", "/")
 
+        # Read file content
+        content = await file.read()
+        
+        # Write file to disk
         with open(file_path, "wb") as buffer:
-            shutil.copyfileobj(file.file, buffer)
+            buffer.write(content)
 
         conn = sqlite3.connect(DATABASE)
         cursor = conn.cursor()
@@ -271,7 +289,7 @@ async def add_review(
         return Review(id=review_id, type=review_type, src=db_src_path, alt=alt_text)
 
     except sqlite3.IntegrityError:
-        if os.path.exists(file_path):
+        if 'file_path' in locals() and os.path.exists(file_path):
             os.remove(file_path)
         raise HTTPException(status_code=409, detail=f"Review source path '{db_src_path}' already exists.")
     except Exception as e:
@@ -279,8 +297,6 @@ async def add_review(
             os.remove(file_path)
         print(f"Error adding review: {e}")
         raise HTTPException(status_code=500, detail=f"Could not add review: {e}")
-    finally:
-        await file.close()
 
 @app.get("/reviews", response_model=List[Review])
 async def get_reviews():

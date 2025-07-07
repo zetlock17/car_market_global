@@ -10,6 +10,7 @@ import AuthPanel from "./components/AuthPanel"
 import AdminPanel from "./components/AdminPanel"
 import ProtectedRoute from "./components/ProtectedRoute"
 import CarPage from "./components/CarPage"
+import TestPage from "./components/TestPage"
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
           <Route path="/about-us" element={<AboutUs />} />
           <Route path="/car/:id" element={<CarPage />} />
           <Route path="/login" element={<AuthPanel />} />
+          <Route path="/test" element={<TestPage />} />
           <Route element={<ProtectedRoute />}>
             <Route path="/admin" element={<AdminPanel />} />
           </Route>
