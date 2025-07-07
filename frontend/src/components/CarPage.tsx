@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, TouchEvent } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getCar, Car } from '../services/carService';
+import CallToUs from './CallToUs';
 
 const CarPage = () => {
   const { id } = useParams<{ id: string }>();
@@ -10,6 +11,7 @@ const CarPage = () => {
   const [error, setError] = useState<string | null>(null);
   const [activePhotoIndex, setActivePhotoIndex] = useState<number>(0);
   const [isZoomed, setIsZoomed] = useState<boolean>(false);
+  const [isCallToUsModalOpen, setIsCallToUsModalOpen] = useState<boolean>(false);
   const mainPhotoRef = useRef<HTMLImageElement>(null);
   
   // Touch swipe state
@@ -360,19 +362,37 @@ const CarPage = () => {
             <h2 className="text-xl font-semibold text-white mb-4">Заинтересовал автомобиль?</h2>
             <p className="text-gray-300 mb-4">Свяжитесь с нами для получения дополнительной информации и покупки</p>
             <div className="flex flex-wrap gap-3">
-              <a 
-                href="tel:+7XXXXXXXXXX" 
+              <button 
+                onClick={() => setIsCallToUsModalOpen(true)}
                 className="bg-blue-800 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center"
               >
                 <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
-                Позвонить
-              </a>
+                Связаться с нами
+              </button>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Modal for CallToUs */}
+      {isCallToUsModalOpen && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="relative max-w-lg w-full">
+            <button 
+              onClick={() => setIsCallToUsModalOpen(false)}
+              className="absolute top-2 right-2 z-10 bg-gray-800 hover:bg-gray-700 text-white rounded-full p-2 transition-colors"
+              aria-label="Закрыть"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+            <CallToUs />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

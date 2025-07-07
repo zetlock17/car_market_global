@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const API_URL = 'http://82.202.131.148:8000';
+// const API_URL = 'http://82.202.131.148:8000';
+const API_URL = 'http://localhost:8000';
 
 console.log('API Base URL:', API_URL);
 
@@ -16,11 +17,13 @@ apiClient.interceptors.request.use(
     const token = localStorage.getItem('authToken');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
-      
-      if (config.data instanceof FormData) {
-        delete config.headers['Content-Type'];
-      }
     }
+    
+    // Remove Content-Type for FormData to let browser set it with boundary
+    if (config.data instanceof FormData) {
+      delete config.headers['Content-Type'];
+    }
+    
     console.log('API Request:', config.method?.toUpperCase(), config.url);
     return config;
   },

@@ -55,40 +55,40 @@ const CallToUs = () => {
     };
 
     return (
-        <section id="call-to-us" className="py-12 px-4 min-h-screen flex items-center justify-center">
-            <div className="w-full max-w-2xl">
-                <div className="bg-gray-800 rounded-2xl border border-gray-700 shadow-2xl overflow-hidden">
+        <section id="call-to-us" className="py-4 px-4">
+            <div className="w-full max-w-lg mx-auto">
+                <div className="bg-gray-800 rounded-xl border border-gray-700 shadow-2xl overflow-hidden">
                     {/* Header */}
-                    <div className="bg-blue-800 px-8 py-6">
-                        <h1 className="text-3xl md:text-4xl font-bold text-white text-center">
+                    <div className="bg-blue-800 px-6 py-4">
+                        <h1 className="text-2xl font-bold text-white text-center">
                             Связаться с нами
                         </h1>
-                        <p className="text-blue-100 text-center mt-2 text-lg">
-                            Оставьте заявку и мы свяжемся с вами в ближайшее время
+                        <p className="text-blue-100 text-center mt-1 text-sm">
+                            Оставьте заявку и мы свяжемся с вами
                         </p>
                     </div>
 
                     {/* Form */}
-                    <div className="p-8">
+                    <div className="p-6">
                         {submitStatus === 'success' && (
-                            <div className="mb-6 p-4 bg-green-900 border border-green-700 rounded-lg">
-                                <p className="text-green-300 text-center font-medium">
-                                    ✓ Спасибо! Ваша заявка успешно отправлена. Мы свяжемся с вами в ближайшее время.
+                            <div className="mb-4 p-3 bg-green-900 border border-green-700 rounded-lg">
+                                <p className="text-green-300 text-center font-medium text-sm">
+                                    ✓ Спасибо! Ваша заявка отправлена.
                                 </p>
                             </div>
                         )}
 
                         {submitStatus === 'error' && (
-                            <div className="mb-6 p-4 bg-red-900 border border-red-700 rounded-lg">
-                                <p className="text-red-300 text-center font-medium">
+                            <div className="mb-4 p-3 bg-red-900 border border-red-700 rounded-lg">
+                                <p className="text-red-300 text-center font-medium text-sm">
                                     ✗ {errorMessage}
                                 </p>
                             </div>
                         )}
 
-                        <form onSubmit={handleSubmit} className="space-y-6">
+                        <form onSubmit={handleSubmit} className="space-y-4">
                             <div>
-                                <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
+                                <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-1">
                                     Ваше имя *
                                 </label>
                                 <input 
@@ -98,13 +98,13 @@ const CallToUs = () => {
                                     value={formData.name}
                                     onChange={handleInputChange}
                                     required 
-                                    className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
                                     placeholder="Введите ваше имя"
                                 />
                             </div>
 
                             <div>
-                                <label htmlFor="model" className="block text-sm font-medium text-gray-300 mb-2">
+                                <label htmlFor="model" className="block text-sm font-medium text-gray-300 mb-1">
                                     Интересующая модель авто
                                 </label>
                                 <input 
@@ -113,13 +113,13 @@ const CallToUs = () => {
                                     name="model" 
                                     value={formData.model}
                                     onChange={handleInputChange}
-                                    className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
                                     placeholder="Например: Toyota Camry"
                                 />
                             </div>
 
                             <div>
-                                <label htmlFor="contactMethod" className="block text-sm font-medium text-gray-300 mb-2">
+                                <label htmlFor="contactMethod" className="block text-sm font-medium text-gray-300 mb-1">
                                     Способ связи *
                                 </label>
                                 <select 
@@ -128,7 +128,7 @@ const CallToUs = () => {
                                     value={formData.contactMethod}
                                     onChange={handleInputChange}
                                     required
-                                    className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
                                 >
                                     <option value="phone">📞 Телефон</option>
                                     <option value="whatsapp">📱 WhatsApp</option>
@@ -137,7 +137,7 @@ const CallToUs = () => {
                             </div>
 
                             <div>
-                                <label htmlFor="phone" className="block text-sm font-medium text-gray-300 mb-2">
+                                <label htmlFor="phone" className="block text-sm font-medium text-gray-300 mb-1">
                                     Номер телефона *
                                 </label>
                                 <input 
@@ -147,7 +147,7 @@ const CallToUs = () => {
                                     value={formData.phone}
                                     onChange={handleInputChange}
                                     required 
-                                    className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
                                     placeholder="+7 (999) 123-45-67"
                                 />
                             </div>
@@ -155,15 +155,15 @@ const CallToUs = () => {
                             <button 
                                 type="submit" 
                                 disabled={isSubmitting}
-                                className={`w-full py-4 px-6 rounded-lg font-semibold text-lg transition-all duration-200 ${
+                                className={`w-full py-3 px-6 rounded-lg font-semibold transition-all duration-200 ${
                                     isSubmitting 
                                         ? 'bg-gray-600 text-gray-400 cursor-not-allowed' 
-                                        : 'bg-blue-800 hover:bg-blue-900 text-white shadow-lg hover:shadow-xl transform hover:scale-[1.02]'
+                                        : 'bg-blue-800 hover:bg-blue-900 text-white shadow-lg hover:shadow-xl'
                                 }`}
                             >
                                 {isSubmitting ? (
                                     <span className="flex items-center justify-center">
-                                        <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <svg className="animate-spin -ml-1 mr-3 h-4 w-4 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                         </svg>
@@ -175,8 +175,8 @@ const CallToUs = () => {
                             </button>
                         </form>
 
-                        <div className="mt-8 pt-6 border-t border-gray-700">
-                            <p className="text-gray-400 text-sm text-center">
+                        <div className="mt-4 pt-4 border-t border-gray-700">
+                            <p className="text-gray-400 text-xs text-center">
                                 Нажимая кнопку "Отправить заявку", вы соглашаетесь с обработкой персональных данных
                             </p>
                         </div>
