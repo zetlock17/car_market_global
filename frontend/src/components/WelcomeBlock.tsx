@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import carBackgroundImage from '/src/assets/car-background.jpg';
 
 const WelcomeBlock = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -42,7 +41,7 @@ const WelcomeBlock = () => {
       ref={sectionRef}
       className="relative py-16 sm:py-24 min-h-[80vh] flex flex-col justify-center overflow-hidden bg-gray-900 rounded-lg shadow-lg"
       style={{
-        backgroundImage: `linear-gradient(to right, rgba(17, 24, 39, 0.9), rgba(31, 41, 55, 0.3)), url(${carBackgroundImage})`,
+        backgroundImage: 'linear-gradient(to right, rgba(17, 24, 39, 0.9), rgba(31, 41, 55, 0.3)), url("http://car-market-global.ru/backend-assets/car-background.jpg")',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
