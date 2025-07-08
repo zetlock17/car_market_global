@@ -139,6 +139,8 @@ origins = [
     "http://car-market-global.ru",
     "https://www.car-market-global.ru",
     "http://www.car-market-global.ru",
+    "http://82.202.131.148",
+    "https://82.202.131.148",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
