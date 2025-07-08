@@ -1,8 +1,6 @@
 import axios from 'axios';
 
-const API_URL = import.meta.env.PROD 
-  ? 'https://car-market-global.ru' 
-  : 'http://localhost:8000';
+const API_URL = "http://car-market-global.ru"
 
 console.log('API Base URL:', API_URL);
 
