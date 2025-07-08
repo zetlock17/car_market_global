@@ -2,12 +2,24 @@ version: '3.8'
 
 services:
   car-market:
-    build: .
-    ports:
-      - "8000:8000"
+    build:
+      context: .
+      dockerfile: Dockerfile
     environment:
       - ADMIN_PASSWORD=your_admin_password_here
     volumes:
       - ./backend/car_market.db:/app/car_market.db
       - ./backend/uploads:/app/uploads
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+      - ./frontend/dist:/usr/share/nginx/html
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      - car-market
     restart: unless-stopped

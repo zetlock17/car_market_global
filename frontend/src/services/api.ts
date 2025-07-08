@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'http://82.202.131.148:8000';
+const API_URL = '/api';
 
 console.log('API Base URL:', API_URL);
 
