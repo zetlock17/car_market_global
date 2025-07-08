@@ -153,6 +153,7 @@ app.add_middleware(
 )
 
 app.mount(f"/{UPLOAD_DIR}", StaticFiles(directory=UPLOAD_DIR), name="uploads")
+app.mount("/backend-assets", StaticFiles(directory="assets"), name="backend_assets")
 
 # Mount static files for frontend
 if os.path.exists("frontend/dist/assets"):
