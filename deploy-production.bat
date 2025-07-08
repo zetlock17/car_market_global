@@ -11,7 +11,7 @@ docker-compose -f docker-compose.production.yml build
 docker-compose -f docker-compose.production.yml up -d
 
 echo Services started successfully!
-echo Application will be available at: https://car-market-global.ru
+echo Application will be available at: http://car-market-global.ru
 echo To check logs: docker-compose -f docker-compose.production.yml logs -f
 echo To stop: docker-compose -f docker-compose.production.yml down
 
