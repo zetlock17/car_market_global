@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  car-market:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-your_secure_admin_password}
+      - ALLOWED_HOSTS=car-market-global.ru,www.car-market-global.ru,localhost,127.0.0.1
+    volumes:
+      - ./backend/car_market.db:/app/car_market.db
+      - ./backend/uploads:/app/uploads
+    restart: unless-stopped
+    networks:
+      - car-market-network
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+      - ./ssl:/etc/ssl  # Mount SSL certificates here
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      - car-market
+    restart: unless-stopped
+    networks:
+      - car-market-network
+
+networks:
+  car-market-network:
+    driver: bridge

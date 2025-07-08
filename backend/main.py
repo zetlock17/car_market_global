@@ -135,13 +135,12 @@ class Callback(CallbackRequest):
 app = FastAPI()
 
 origins = [
-    "*",  # Allows all origins
-    "http://localhost:5173",  # Vite dev server
-    "http://127.0.0.1:5173",  # Vite dev server alternative
-    "http://82.202.131.148:5173",  # Your server IP with Vite port
-    "http://82.202.131.148:8000",  # Your server IP with backend port
-    # Add specific origins in production, e.g.:
-    # "http://your-frontend-domain.com",
+    "https://car-market-global.ru",
+    "http://car-market-global.ru",
+    "https://www.car-market-global.ru",
+    "http://www.car-market-global.ru",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
 ]
 
 app.add_middleware(

@@ -46,6 +46,42 @@ start-production.bat
 
 В production режиме все будет доступно на: http://localhost:8000
 
+## Production запуск на домене car-market-global.ru
+
+### 1. Настройка DNS
+Направьте A-записи домена на IP вашего сервера:
+- `car-market-global.ru` → IP сервера
+- `www.car-market-global.ru` → IP сервера
+
+### 2. Запуск на сервере
+```bash
+# Клонируйте проект
+git clone your-repo
+cd car_market_global
+
+# Запустите Docker контейнер (приложение будет на порту 80)
+docker-compose up -d --build
+```
+
+### 3. Для SSL (HTTPS) - опционально
+```bash
+# Для работы с SSL на портах 80 и 443
+docker-compose -f docker-compose.ssl.yml up -d --build
+```
+
+### 4. Доступ
+- HTTP: `http://car-market-global.ru`
+- HTTPS: `https://car-market-global.ru` (если настроен SSL)
+
+### 5. Проверка
+```bash
+# Просмотр логов
+docker-compose logs -f
+
+# Остановка
+docker-compose down
+```
+
 ## Структура проекта
 
 - `frontend/` - React + TypeScript + Vite фронтенд

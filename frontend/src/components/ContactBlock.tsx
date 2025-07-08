@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const ContactBlock = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -65,7 +65,7 @@ const ContactBlock = () => {
         </h2>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {contacts.map((contact, index) => (
+          {contacts.map((contact) => (
             <a 
               key={contact.type}
               href={contact.link}
