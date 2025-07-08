@@ -139,8 +139,6 @@ origins = [
     "http://car-market-global.ru",
     "https://www.car-market-global.ru",
     "http://www.car-market-global.ru",
-    "http://82.202.131.148",
-    "https://82.202.131.148",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
@@ -619,7 +617,7 @@ async def delete_callback(callback_id: int, token: str = Depends(verify_token_he
 
 # Mount frontend static files AFTER all API routes
 try:
-    app.mount("/", StaticFiles(directory="../frontend/dist", html=True), name="frontend")
+    app.mount("/", StaticFiles(directory="frontend/dist", html=True), name="frontend")
 except RuntimeError:
     print("Frontend dist directory not found. Please build the frontend first.")
     pass
