@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { getAssetUrl } from '../services/assetService';
 
 const WelcomeBlock = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -41,7 +42,7 @@ const WelcomeBlock = () => {
       ref={sectionRef}
       className="relative py-16 sm:py-24 min-h-[80vh] flex flex-col justify-center overflow-hidden bg-gray-900 rounded-lg shadow-lg"
       style={{
-        backgroundImage: 'linear-gradient(to right, rgba(17, 24, 39, 0.9), rgba(31, 41, 55, 0.3)), url("/src/assets/car-background.jpg")',
+        backgroundImage: `linear-gradient(to right, rgba(17, 24, 39, 0.9), rgba(31, 41, 55, 0.3)), url(${getAssetUrl("car-background.jpg")})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'

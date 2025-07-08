@@ -154,6 +154,8 @@ app.add_middleware(
 
 app.mount(f"/{UPLOAD_DIR}", StaticFiles(directory=UPLOAD_DIR), name="uploads")
 
+ASSETS_DIR = "assets"
+
 # Mount static files for frontend
 if os.path.exists("frontend/dist/assets"):
     app.mount("/assets", StaticFiles(directory="frontend/dist/assets"), name="assets")
@@ -256,6 +258,16 @@ async def login(login_request: LoginRequest):
 @app.get("/api/verify-token")
 async def verify_token_endpoint(token: str = Depends(verify_token_header)):
     return {"message": "Token is valid"}
+
+# Endpoint to serve assets
+@app.get("/api/assets/{filename:path}")
+async def get_asset(filename: str):
+    """Serves a file from the assets directory."""
+    file_path = os.path.join(ASSETS_DIR, filename)
+    if not os.path.isfile(file_path):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="File not found")
+    return FileResponse(file_path)
+
 
 @app.post("/api/reviews", response_model=Review, status_code=status.HTTP_201_CREATED)
 async def add_review(
