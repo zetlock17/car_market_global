@@ -12,20 +12,23 @@ WORKDIR /app
 
 # Install backend dependencies
 COPY backend/requirements.txt ./
-RUN pip install -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy backend files
-COPY backend/ ./
-
-# Copy built frontend
-COPY --from=frontend-build /app/frontend/dist ./frontend/dist
+COPY --chown=appuser:appgroup backend/ ./
 
 # Create non-root user and group
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
 
-# Create uploads directory and set permissions
-RUN mkdir -p /app/uploads/cars /app/uploads/reviews && chown -R appuser:appgroup /app/uploads
-COPY --chown=appuser:appgroup backend/ ./ 
+# Create app directory
+RUN mkdir -p /app && chown -R appuser:appgroup /app
+WORKDIR /app
+
+# Copy built frontend
+COPY --from=frontend-build /app/frontend/dist /usr/share/nginx/html
+
+# Copy nginx config
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Switch to non-root user
 USER appuser
