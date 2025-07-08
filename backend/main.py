@@ -200,15 +200,13 @@ async def verify_token_header(authorization: Optional[str] = Header(None)):
         )
 
 @app.on_event("startup")
-async def startup_event():
+def startup_event():
     init_db()
 
 @app.get("/")
-async def read_root():
-    # Serve React frontend
-    if os.path.exists("frontend/dist/index.html"):
-        return FileResponse("frontend/dist/index.html")
-    return {"message": "Hello World from Car Market Global API"}
+async def serve_spa():
+    return FileResponse(os.path.join("frontend/dist", "index.html"))
+
 
 @app.get("/api/health")
 async def health_check():
