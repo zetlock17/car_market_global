@@ -1,4 +1,5 @@
-# Frontend build stage
+# Этап 1: Сборка фронтенда
+# Здесь мы собираем статические файлы нашего фронтенд-приложения
 FROM node:18-alpine AS frontend-build
 WORKDIR /app/frontend
 COPY frontend/package*.json ./
@@ -6,35 +7,29 @@ RUN npm install
 COPY frontend/ ./
 RUN npm run build
 
-# Backend stage
+# Этап 2: Настройка бэкенда
+# Здесь мы настраиваем Python-приложение
 FROM python:3.11-slim
 WORKDIR /app
 
-# Install backend dependencies
-COPY backend/requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Copy backend files
-COPY --chown=appuser:appgroup backend/ ./
-
-# Create non-root user and group
+# Сначала создаем пользователя, чтобы избежать проблем с правами
 RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
 
-# Create app directory
-RUN mkdir -p /app && chown -R appuser:appgroup /app
-WORKDIR /app
+# Копируем только необходимое для установки зависимостей
+COPY backend/requirements.txt ./
 
-# Copy built frontend
-COPY --from=frontend-build /app/frontend/dist /usr/share/nginx/html
+# Устанавливаем зависимости
+# Использование --no-cache-dir уменьшает размер итогового образа
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy nginx config
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Теперь копируем все остальные файлы бэкенда и сразу назначаем правильного владельца
+COPY --chown=appuser:appgroup backend/ ./
 
-# Switch to non-root user
+# Переключаемся на созданного пользователя для безопасности
 USER appuser
 
-# Expose port
+# Указываем порт, который будет слушать наше приложение
 EXPOSE 8000
 
-# Start server
+# Команда для запуска сервера
 CMD ["python", "main.py"]
