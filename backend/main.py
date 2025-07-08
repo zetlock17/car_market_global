@@ -155,7 +155,7 @@ app.add_middleware(
 app.mount(f"/{UPLOAD_DIR}", StaticFiles(directory=UPLOAD_DIR), name="uploads")
 
 # Mount static files for frontend
-if os.path.exists("frontend/dist"):
+if os.path.exists("frontend/dist/assets"):
     app.mount("/assets", StaticFiles(directory="frontend/dist/assets"), name="assets")
 
 async def verify_token_header(authorization: Optional[str] = Header(None)):
