@@ -27,7 +27,7 @@ export interface Car {
 
 export const addCar = async (formData: FormData): Promise<Car> => {
   try {
-    const response = await apiClient.post<Car>('/cars', formData);
+    const response = await apiClient.post<Car>('/api/cars', formData);
     
     // Transform photo URLs to include the base URL
     const car = response.data;
@@ -50,7 +50,7 @@ export const addCar = async (formData: FormData): Promise<Car> => {
 
 export const getCars = async (carType?: string): Promise<Car[]> => {
   try {
-    const url = carType ? `/cars?car_type=${carType}` : '/cars';
+    const url = carType ? `/api/cars?car_type=${carType}` : '/api/cars';
     const response = await apiClient.get<Car[]>(url);
     
     // Transform photo URLs to include the base URL
@@ -71,7 +71,7 @@ export const getCars = async (carType?: string): Promise<Car[]> => {
 
 export const getCar = async (carId: number): Promise<Car> => {
   try {
-    const response = await apiClient.get<Car[]>(`/cars`);
+    const response = await apiClient.get<Car[]>(`/api/cars`);
     
     // Since the backend doesn't have a dedicated endpoint for a single car,
     // we fetch all cars and filter for the one we want
@@ -98,7 +98,7 @@ export const getCar = async (carId: number): Promise<Car> => {
 
 export const deleteCar = async (carId: number): Promise<void> => {
   try {
-    await apiClient.delete(`/cars/${carId}`);
+    await apiClient.delete(`/api/cars/${carId}`);
   } catch (error: any) {
     console.error(`Failed to delete car ${carId}:`, error);
     if (error.response?.status === 401) {

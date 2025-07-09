@@ -9,7 +9,7 @@ export interface Review {
 
 export const getReviews = async (): Promise<Review[]> => {
   try {
-    const response = await apiClient.get<Review[]>('/reviews');
+    const response = await apiClient.get<Review[]>('/api/reviews');
     return response.data.map(review => ({
         ...review,
         src: `${apiClient.defaults.baseURL}${review.src}`
@@ -22,7 +22,7 @@ export const getReviews = async (): Promise<Review[]> => {
 
 export const addReview = async (formData: FormData): Promise<Review> => {
   try {
-    const response = await apiClient.post<Review>('/reviews', formData);
+    const response = await apiClient.post<Review>('/api/reviews', formData);
      return {
         ...response.data,
         src: `${apiClient.defaults.baseURL}${response.data.src}`
@@ -38,7 +38,7 @@ export const addReview = async (formData: FormData): Promise<Review> => {
 
 export const deleteReview = async (reviewId: number): Promise<void> => {
   try {
-    await apiClient.delete(`/reviews/${reviewId}`);
+    await apiClient.delete(`/api/reviews/${reviewId}`);
   } catch (error: any) {
     console.error(`Failed to delete review ${reviewId}:`, error);
     if (error.response?.status === 401) {

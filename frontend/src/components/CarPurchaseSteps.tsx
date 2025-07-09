@@ -208,14 +208,14 @@ const CarPurchaseSteps = () => {
           Процесс покупки автомобиля
         </h2>
         <p 
-          className={`text-gray-300 text-center mb-10 max-w-3xl mx-auto transform transition-all duration-1000 delay-300 ease-out
+          className={`text-gray-300 text-center mb-10 max-w-3xl mx-auto transform transition-all duration-1000 ease-out
           ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}
         >
           Мы сделали процесс покупки автомобиля максимально простым и удобным для вас
         </p>
 
         <div 
-          className={`md:hidden text-center mb-6 transform transition-all duration-700 delay-400 ease-out
+          className={`md:hidden text-center mb-6 transform transition-all duration-700 ease-out
           ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}
         >
           <p className="text-gray-400 text-sm">
@@ -225,7 +225,7 @@ const CarPurchaseSteps = () => {
 
         <div 
           ref={scrollContainerRef}
-          className={`hidden md:block mb-8 transform transition-all duration-1000 delay-500 ease-out overflow-x-auto scrollbar-hide select-none
+          className={`hidden md:block mb-8 transform transition-all duration-1000 ease-out overflow-x-auto scrollbar-hide select-none
           ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-16 opacity-0'}`}
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
@@ -281,7 +281,7 @@ const CarPurchaseSteps = () => {
         </div>
 
         <div 
-          className={`flex justify-center items-center mb-6 md:hidden transform transition-all duration-700 delay-500 ease-out
+          className={`flex justify-center items-center mb-6 md:hidden transform transition-all duration-700 ease-out
           ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}
         >
           {steps.map((step, index) => (
@@ -291,7 +291,6 @@ const CarPurchaseSteps = () => {
               className={`w-2 h-2 rounded-full mx-1 transition-all duration-300 cursor-pointer
                 ${activeStep === index ? 'bg-blue-500 w-4' : 'bg-gray-600 hover:bg-gray-500'}`}
               style={{ 
-                transitionDelay: `${500 + index * 50}ms`,
                 opacity: isVisible ? 1 : 0,
                 transform: isVisible ? 'scale(1)' : 'scale(0.5)'
               }}
@@ -301,7 +300,7 @@ const CarPurchaseSteps = () => {
 
         <div
           ref={carouselRef}
-          className={`relative overflow-hidden w-full rounded-lg shadow-xl transform transition-all duration-1000 delay-700 ease-out
+          className={`relative overflow-hidden w-full rounded-lg shadow-xl transform transition-all duration-1000 ease-out
           ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'}`}
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
@@ -334,7 +333,7 @@ const CarPurchaseSteps = () => {
 
         {!hasTouchScreen && (
           <div 
-            className={`md:hidden flex justify-between mt-6 transform transition-all duration-700 delay-800 ease-out
+            className={`md:hidden flex justify-between mt-6 transform transition-all duration-700 ease-out
             ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}
           >
             <button

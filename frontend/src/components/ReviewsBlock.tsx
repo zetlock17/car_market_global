@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, TouchEvent } from 'react';
+import { useState, useRef, useEffect, TouchEvent } from 'react';
 import { getReviews, Review as ReviewItem } from '../services/reviewService';
 
 const ReviewsBlock = () => {

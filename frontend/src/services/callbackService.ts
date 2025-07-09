@@ -14,7 +14,7 @@ export interface Callback extends CallbackRequest {
 
 export const createCallback = async (callbackData: CallbackRequest): Promise<Callback> => {
     try {
-        const response = await apiClient.post('/callbacks', callbackData);
+        const response = await apiClient.post('/api/callbacks', callbackData);
         return response.data;
     } catch (error: any) {
         console.error('Error creating callback:', error);
@@ -27,7 +27,7 @@ export const createCallback = async (callbackData: CallbackRequest): Promise<Cal
 
 export const getCallbacks = async (): Promise<Callback[]> => {
     try {
-        const response = await apiClient.get('/callbacks');
+        const response = await apiClient.get('/api/callbacks');
         return response.data;
     } catch (error: any) {
         console.error('Error fetching callbacks:', error);
@@ -40,7 +40,7 @@ export const getCallbacks = async (): Promise<Callback[]> => {
 
 export const deleteCallback = async (id: number): Promise<void> => {
     try {
-        await apiClient.delete(`/callbacks/${id}`);
+        await apiClient.delete(`/api/callbacks/${id}`);
     } catch (error: any) {
         console.error('Error deleting callback:', error);
         if (error.response?.data?.detail) {

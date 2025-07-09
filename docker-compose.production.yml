@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  car-market:
+    build: .
+    environment:
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-your_secure_admin_password}
+      - ALLOWED_HOSTS=car-market-global.ru,www.car-market-global.ru,localhost,127.0.0.1
+    volumes:
+      - ./backend/car_market.db:/app/car_market.db
+      - ./backend/uploads:/app/uploads
+      - ./frontend/dist:/app/frontend/dist
+    restart: unless-stopped
+    networks:
+      - car-market-network
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+      - ./backend/uploads:/app/uploads
+      - ./frontend/dist/assets:/app/assets # Allow nginx to serve frontend assets directly
+    depends_on:
+      - car-market
+    restart: unless-stopped
+    networks:
+      - car-market-network
+
+networks:
+  car-market-network:
+    driver: bridge

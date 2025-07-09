@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException, status, Depends, UploadFile, File, Form, Header
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 import secrets
 import sqlite3
@@ -135,24 +136,28 @@ class Callback(CallbackRequest):
 app = FastAPI()
 
 origins = [
-    "*",  # Allows all origins
-    "http://localhost:5173",  # Vite dev server
-    "http://127.0.0.1:5173",  # Vite dev server alternative
-    "http://82.202.131.148:5173",  # Your server IP with Vite port
-    "http://82.202.131.148:8000",  # Your server IP with backend port
-    # Add specific origins in production, e.g.:
-    # "http://your-frontend-domain.com",
+    "https://car-market-global.ru",
+    "http://car-market-global.ru",
+    "https://www.car-market-global.ru",
+    "http://www.car-market-global.ru",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
 ]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"], 
 )
 
 app.mount(f"/{UPLOAD_DIR}", StaticFiles(directory=UPLOAD_DIR), name="uploads")
+app.mount("/backend-assets", StaticFiles(directory="assets"), name="backend_assets")
+
+# Mount static files for frontend
+if os.path.exists("frontend/dist/assets"):
+    app.mount("/assets", StaticFiles(directory="frontend/dist/assets"), name="assets")
 
 async def verify_token_header(authorization: Optional[str] = Header(None)):
     if authorization is None:
@@ -196,14 +201,15 @@ async def verify_token_header(authorization: Optional[str] = Header(None)):
         )
 
 @app.on_event("startup")
-async def startup_event():
+def startup_event():
     init_db()
 
 @app.get("/")
-async def read_root():
-    return {"message": "Hello World from Car Market Global API"}
+async def serve_spa():
+    return FileResponse(os.path.join("frontend/dist", "index.html"))
 
-@app.get("/health")
+
+@app.get("/api/health")
 async def health_check():
     return {
         "status": "healthy",
@@ -211,7 +217,7 @@ async def health_check():
         "timestamp": "2025-07-07"
     }
 
-@app.post("/test-upload")
+@app.post("/api/test-upload")
 async def test_upload(file: UploadFile = File(...)):
     """Test endpoint for file upload without authentication"""
     try:
@@ -225,7 +231,7 @@ async def test_upload(file: UploadFile = File(...)):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Upload test failed: {e}")
 
-@app.post("/login")
+@app.post("/api/login")
 async def login(login_request: LoginRequest):
     if login_request.password == ADMIN_PASSWORD:
         token = secrets.token_hex(16)
@@ -248,11 +254,11 @@ async def login(login_request: LoginRequest):
             detail="Incorrect password",
         )
 
-@app.get("/verify-token")
+@app.get("/api/verify-token")
 async def verify_token_endpoint(token: str = Depends(verify_token_header)):
     return {"message": "Token is valid"}
 
-@app.post("/reviews", response_model=Review, status_code=status.HTTP_201_CREATED)
+@app.post("/api/reviews", response_model=Review, status_code=status.HTTP_201_CREATED)
 async def add_review(
     review_type: str = Form(...),
     alt_text: Optional[str] = Form(None),
@@ -298,7 +304,7 @@ async def add_review(
         print(f"Error adding review: {e}")
         raise HTTPException(status_code=500, detail=f"Could not add review: {e}")
 
-@app.get("/reviews", response_model=List[Review])
+@app.get("/api/reviews", response_model=List[Review])
 async def get_reviews():
     try:
         conn = sqlite3.connect(DATABASE)
@@ -314,7 +320,7 @@ async def get_reviews():
         print(f"Error fetching reviews: {e}")
         raise HTTPException(status_code=500, detail="Could not fetch reviews")
 
-@app.delete("/reviews/{review_id}", status_code=status.HTTP_204_NO_CONTENT)
+@app.delete("/api/reviews/{review_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_review(review_id: int, token: str = Depends(verify_token_header)):
     conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
@@ -352,7 +358,7 @@ async def delete_review(review_id: int, token: str = Depends(verify_token_header
     print(f"Review deleted: ID={review_id}")
     return None
 
-@app.post("/cars", response_model=Car, status_code=status.HTTP_201_CREATED)
+@app.post("/api/cars", response_model=Car, status_code=status.HTTP_201_CREATED)
 async def add_car(
     car_type: str = Form(...),
     brand: str = Form(...),
@@ -459,7 +465,7 @@ async def add_car(
                 if hasattr(photo, 'file'):  # Check if photo object has a file attribute
                     await photo.close()
 
-@app.get("/cars", response_model=List[Car])
+@app.get("/api/cars", response_model=List[Car])
 async def get_cars(car_type: Optional[str] = None):
     try:
         conn = sqlite3.connect(DATABASE)
@@ -501,7 +507,7 @@ async def get_cars(car_type: Optional[str] = None):
         print(f"Error fetching cars: {e}")
         raise HTTPException(status_code=500, detail="Could not fetch cars")
 
-@app.delete("/cars/{car_id}", status_code=status.HTTP_204_NO_CONTENT)
+@app.delete("/api/cars/{car_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_car(car_id: int, token: str = Depends(verify_token_header)):
     conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
@@ -544,7 +550,7 @@ async def delete_car(car_id: int, token: str = Depends(verify_token_header)):
         conn.close()
 
 # Callback endpoints
-@app.post("/callbacks", response_model=Callback, status_code=status.HTTP_201_CREATED)
+@app.post("/api/callbacks", response_model=Callback, status_code=status.HTTP_201_CREATED)
 async def create_callback(callback_request: CallbackRequest):
     if callback_request.contact_method not in ['phone', 'whatsapp', 'telegram']:
         raise HTTPException(status_code=400, detail="Invalid contact method")
@@ -580,7 +586,7 @@ async def create_callback(callback_request: CallbackRequest):
         print(f"Error creating callback: {e}")
         raise HTTPException(status_code=500, detail=f"Could not create callback: {str(e)}")
 
-@app.get("/callbacks", response_model=List[Callback])
+@app.get("/api/callbacks", response_model=List[Callback])
 async def get_callbacks(token: str = Depends(verify_token_header)):
     try:
         conn = sqlite3.connect(DATABASE)
@@ -596,7 +602,7 @@ async def get_callbacks(token: str = Depends(verify_token_header)):
         print(f"Error fetching callbacks: {e}")
         raise HTTPException(status_code=500, detail="Could not fetch callbacks")
 
-@app.delete("/callbacks/{callback_id}", status_code=status.HTTP_204_NO_CONTENT)
+@app.delete("/api/callbacks/{callback_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_callback(callback_id: int, token: str = Depends(verify_token_header)):
     try:
         conn = sqlite3.connect(DATABASE)
@@ -616,9 +622,22 @@ async def delete_callback(callback_id: int, token: str = Depends(verify_token_he
         print(f"Error deleting callback: {e}")
         raise HTTPException(status_code=500, detail=f"Could not delete callback: {str(e)}")
 
+# Catch-all route for SPA (must be last)
+@app.get("/{path:path}")
+async def catch_all(path: str):
+    # If it's an API route, let it fall through to 404
+    if path.startswith("api/"):
+        raise HTTPException(status_code=404, detail="Not found")
+    
+    # For all other routes, serve the React app
+    if os.path.exists("frontend/dist/index.html"):
+        return FileResponse("frontend/dist/index.html")
+    
+    raise HTTPException(status_code=404, detail="Frontend not built")
+
 # Mount frontend static files AFTER all API routes
 try:
-    app.mount("/", StaticFiles(directory="../frontend/dist", html=True), name="frontend")
+    app.mount("/", StaticFiles(directory="frontend/dist", html=True), name="frontend")
 except RuntimeError:
     print("Frontend dist directory not found. Please build the frontend first.")
     pass

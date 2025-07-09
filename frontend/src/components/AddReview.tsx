@@ -1,4 +1,3 @@
-import React from 'react'
 import { useState, ChangeEvent, FormEvent } from 'react';
 import { addReview } from '../services/reviewService';
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { getReviews, deleteReview, Review } from '../services/reviewService';
 
 const ITEMS_PER_PAGE = 5;

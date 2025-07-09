@@ -7,7 +7,7 @@ interface LoginResponse {
 
 export const login = async (password: string): Promise<LoginResponse> => {
   try {
-    const response = await apiClient.post<LoginResponse>('/login', { password });
+    const response = await apiClient.post<LoginResponse>('/api/login', { password });
     return response.data;
   } catch (error: any) {
     if (error.response && error.response.data && error.response.data.detail) {
@@ -26,7 +26,7 @@ export const verifyToken = async (token: string): Promise<boolean> => {
   if (!token) return false;
 
   try {
-    await apiClient.get<VerifyResponse>('/verify-token');
+    await apiClient.get<VerifyResponse>('/api/verify-token');
     return true; 
   } catch (error: any) {
     console.error('Token verification failed:', error);

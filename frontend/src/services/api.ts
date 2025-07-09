@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'http://82.202.131.148:8000';
+const API_URL = import.meta.env.VITE_API_URL || "http://car-market-global.ru"
 
 console.log('API Base URL:', API_URL);
 

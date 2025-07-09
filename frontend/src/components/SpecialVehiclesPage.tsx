@@ -86,7 +86,7 @@ const SpecialVehiclesPage = () => {
               <div className={`w-full md:w-2/5 order-2 md:order-1 flex justify-center items-center mb-8 md:mb-0 transform transition-all duration-1000 ease-out
                 ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-16 opacity-0'}`}>
                 <img 
-                  src="/src/assets/tracktor.webp" 
+                  src="http://car-market-global.ru/backend-assets/tracktor.webp" 
                   alt="Декоративное изображение спецтехники" 
                   className="object-contain w-64 h-64 md:w-80 md:h-80 rounded-xl transform hover:scale-105 transition-transform duration-700"
                   style={{ filter: 'drop-shadow(0 20px 30px rgba(0, 0, 0, 0.4))' }}
@@ -139,7 +139,7 @@ const SpecialVehiclesPage = () => {
           <div className={`max-w-7xl mx-auto px-4 transform transition-all duration-1000 delay-300 ease-out
             ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0'}`}>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-              {cars.map((car, index) => (
+              {cars.map((car) => (
                 <div 
                   key={car.id} 
                   className={`bg-gray-800/90 rounded-xl overflow-hidden border border-gray-700 shadow-xl group
