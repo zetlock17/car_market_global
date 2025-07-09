@@ -86,7 +86,7 @@ const SpecialVehiclesPage = () => {
               <div className={`w-full md:w-2/5 order-2 md:order-1 flex justify-center items-center mb-8 md:mb-0 transform transition-all duration-1000 ease-out
                 ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-16 opacity-0'}`}>
                 <img 
-                  src="http://car-market-global.ru/backend-assets/tracktor.webp" 
+                  src="http://carmarket-global.ru/backend-assets/tracktor.webp" 
                   alt="Декоративное изображение спецтехники" 
                   className="object-contain w-64 h-64 md:w-80 md:h-80 rounded-xl transform hover:scale-105 transition-transform duration-700"
                   style={{ filter: 'drop-shadow(0 20px 30px rgba(0, 0, 0, 0.4))' }}
