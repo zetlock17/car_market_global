@@ -21,6 +21,7 @@ export interface Car {
   currency?: string | null;
   exchange_rate?: number | null;
   description?: string | null;
+  country?: string | null;
   photos: CarPhoto[];
   created_at?: string;
 }

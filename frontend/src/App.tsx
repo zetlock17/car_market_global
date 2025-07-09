@@ -21,7 +21,7 @@ function App() {
           <Route path="/automobiles" element={<AutomobilesPage />} />
           <Route path="/special-vehicles" element={<SpecialVehiclesPage />} />
           <Route path="/cargo-passenger-vehicles" element={<CargoPassengerVehicles />} />
-          <Route path="/about-us" element={<AboutUs />} />
+          <Route path="/contacts" element={<AboutUs />} />
           <Route path="/car/:id" element={<CarPage />} />
           <Route path="/login" element={<AuthPanel />} />
           <Route element={<ProtectedRoute />}>

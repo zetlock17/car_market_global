@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const API_URL = import.meta.env.VITE_API_URL || "http://car-market-global.ru"
+const API_URL = "http://car-market-global.ru"
+// const API_URL = "http://localhost:8000";
 
 console.log('API Base URL:', API_URL);
 
@@ -30,7 +31,6 @@ apiClient.interceptors.request.use(
   }
 );
 
-// Add response interceptor for debugging
 apiClient.interceptors.response.use(
   (response) => {
     console.log('API Response:', response.status, response.config.url);

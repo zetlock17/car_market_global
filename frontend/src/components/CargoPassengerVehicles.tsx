@@ -127,7 +127,7 @@ const CargoPassengerVehicles = () => {
         {!isLoading && !error && cars.length === 0 && (
           <div className="max-w-4xl mx-auto px-4">
             <div className="text-center py-8 space-y-16">
-              <p className="text-xl text-gray-400">На данный момент нет доступного грузопассажирского транспорта</p>
+              <p className="text-xl text-gray-400">Нет транспорта для отображения, но вы можете оставить заявку!</p>
               
               <CallToUs />
             </div>

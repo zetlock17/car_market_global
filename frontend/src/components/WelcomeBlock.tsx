@@ -77,7 +77,7 @@ const WelcomeBlock = () => {
             ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
             style={{ transitionDelay: '700ms' }}
           >
-            <div className="text-3xl font-bold mb-2">500+</div>
+            <div className="text-3xl font-bold mb-2">100+</div>
             <p className="text-base sm:text-lg font-semibold text-gray-200">Автомобилей поставлено</p>
             <p className="text-sm text-gray-400 mt-1">За последний год</p>
           </div>
@@ -87,7 +87,7 @@ const WelcomeBlock = () => {
             ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
             style={{ transitionDelay: '900ms' }}
           >
-            <div className="text-3xl font-bold mb-2">10+</div>
+            <div className="text-3xl font-bold mb-2">5+</div>
             <p className="text-base sm:text-lg font-semibold text-gray-200">Лет на рынке</p>
             <p className="text-sm text-gray-400 mt-1">Опыт и надежность</p>
           </div>
@@ -97,7 +97,7 @@ const WelcomeBlock = () => {
             ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
             style={{ transitionDelay: '1100ms' }}
           >
-            <div className="text-3xl font-bold mb-2">98%</div>
+            <div className="text-3xl font-bold mb-2">99%</div>
             <p className="text-base sm:text-lg font-semibold text-gray-200">Довольных клиентов</p>
             <p className="text-sm text-gray-400 mt-1">Положительные отзывы</p>
           </div>

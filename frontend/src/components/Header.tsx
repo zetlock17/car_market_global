@@ -81,11 +81,11 @@ const Header = () => {
               Грузовые и пассажирские автомобили
             </Link>
             <Link 
-              to="/about-us" 
+              to="/contacts" 
               className="block px-4 py-3 text-gray-200 hover:bg-gray-700 text-sm border-t border-gray-700"
               onClick={() => setMobileMenuOpen(false)}
             >
-              О нас
+              Контакты
             </Link>
           </div>
         )}
@@ -128,7 +128,7 @@ const Header = () => {
           )}
         </div>
         
-        <Link to="/about-us" className="text-lg font-semibold hover:text-gray-300 transition-colors">О нас</Link>
+        <Link to="/contacts" className="text-lg font-semibold hover:text-gray-300 transition-colors">Контакты</Link>
       </div>
     </header>
   );
