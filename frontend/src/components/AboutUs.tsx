@@ -35,7 +35,7 @@ const AboutUs = () => {
     },
     {
       icon: '💬',
-      title: 'Личный телеграм',
+      title: 'Диалог в телеграм',
       description: 'Свяжитесь с нами напрямую',
       link: 'https://t.me/gold_digga_88',
       text: '@gold_digga_88',
