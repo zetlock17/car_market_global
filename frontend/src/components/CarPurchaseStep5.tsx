@@ -1,6 +1,6 @@
 const CarPurchaseStep5 = () => {
   return (
-    <div className="overflow-y-auto h-48 md:h-auto">
+    <div className="overflow-y-auto h-64 md:h-auto">
       <h2 className='mb-2 text-3xl font-bold hidden md:block'>Покупка</h2>
       <p className='text-xl'>
         После того, как сделаете свой выбор и автомобиль выкуплен нами, на ваше имя вписывается инвойс. Вы оплачиваете стоимость автомобиля на торговой площадке, расходы по Китаю и доставку во Владивосток.

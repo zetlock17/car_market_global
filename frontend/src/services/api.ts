@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-const API_URL = "http://carmarket-global.ru"
-// const API_URL = "http://localhost:8000";
+// const API_URL = "http://carmarket-global.ru"
+const API_URL = "http://localhost:8000";
 
 console.log('API Base URL:', API_URL);
 

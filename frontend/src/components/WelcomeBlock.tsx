@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+// import carBackground from '../assets/car-background.jpg';
 
 const WelcomeBlock = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -42,6 +43,7 @@ const WelcomeBlock = () => {
       className="relative py-16 sm:py-24 min-h-[80vh] flex flex-col justify-center overflow-hidden bg-gray-900 rounded-lg shadow-lg"
       style={{
         backgroundImage: 'linear-gradient(to right, rgba(17, 24, 39, 0.9), rgba(31, 41, 55, 0.3)), url("http://carmarket-global.ru/backend-assets/car-background.jpg")',
+        // backgroundImage: `linear-gradient(to right, rgba(17, 24, 39, 0.9), rgba(31, 41, 55, 0.3)), url("${carBackground}")`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
@@ -77,7 +79,7 @@ const WelcomeBlock = () => {
             ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
             style={{ transitionDelay: '700ms' }}
           >
-            <div className="text-3xl font-bold mb-2">100+</div>
+            <div className="text-5xl font-bold mb-2">100+</div>
             <p className="text-base sm:text-lg font-semibold text-gray-200">Автомобилей поставлено</p>
             <p className="text-sm text-gray-400 mt-1">За последний год</p>
           </div>
@@ -87,7 +89,7 @@ const WelcomeBlock = () => {
             ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
             style={{ transitionDelay: '900ms' }}
           >
-            <div className="text-3xl font-bold mb-2">5+</div>
+            <div className="text-5xl font-bold mb-2">5+</div>
             <p className="text-base sm:text-lg font-semibold text-gray-200">Лет на рынке</p>
             <p className="text-sm text-gray-400 mt-1">Опыт и надежность</p>
           </div>
@@ -97,7 +99,7 @@ const WelcomeBlock = () => {
             ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
             style={{ transitionDelay: '1100ms' }}
           >
-            <div className="text-3xl font-bold mb-2">99%</div>
+            <div className="text-5xl font-bold mb-2">99%</div>
             <p className="text-base sm:text-lg font-semibold text-gray-200">Довольных клиентов</p>
             <p className="text-sm text-gray-400 mt-1">Положительные отзывы</p>
           </div>

@@ -300,35 +300,37 @@ const CarPurchaseSteps = () => {
 
         <div
           ref={carouselRef}
-          className={`relative overflow-hidden w-full rounded-lg shadow-xl transform transition-all duration-1000 ease-out
+          className={`blue-gradient-border relative overflow-hidden w-full shadow-xl transform transition-all duration-1000 ease-out
           ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'}`}
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
           style={{ minHeight: '350px' }}
         >
-          {steps.map((step, index) => (
-            <div 
-              key={step.id} 
-              className={`absolute top-0 left-0 w-full p-6 bg-gray-800 border border-gray-700 rounded-lg
-                transition-all duration-200 ease-out
-                ${activeStep === index 
-                  ? 'opacity-100 translate-x-0 z-10 scale-100' 
-                  : activeStep > index 
-                    ? 'opacity-0 -translate-x-full z-0 scale-95' 
-                    : 'opacity-0 translate-x-full z-0 scale-95'}`}
-            >
-              <div className="md:hidden mb-4">
-                <h3 className="text-xl font-bold text-white flex items-center">
-                  <span className="mr-2">{step.icon}</span>
-                  {step.title}
-                </h3>
+          <div className="blue-gradient-inner relative overflow-hidden">
+            {steps.map((step, index) => (
+              <div 
+                key={step.id} 
+                className={`absolute top-0 left-0 w-full h-full p-6 bg-gray-800 rounded-lg
+                  transition-all duration-200 ease-out
+                  ${activeStep === index 
+                    ? 'opacity-100 translate-x-0 z-10 scale-100' 
+                    : activeStep > index 
+                      ? 'opacity-0 -translate-x-full z-0 scale-95' 
+                      : 'opacity-0 translate-x-full z-0 scale-95'}`}
+              >
+                <div className="md:hidden mb-4">
+                  <h3 className="text-xl font-bold text-white flex items-center">
+                    <span className="mr-2">{step.icon}</span>
+                    {step.title}
+                  </h3>
+                </div>
+                <div className="min-h-[300px]">
+                  {step.component}
+                </div>
               </div>
-              <div className="min-h-[300px]">
-                {step.component}
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
         {!hasTouchScreen && (
