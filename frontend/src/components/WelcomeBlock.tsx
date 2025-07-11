@@ -75,7 +75,7 @@ const WelcomeBlock = () => {
         
         <div className="mt-10 md:mt-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
           <div 
-            className={`bg-gray-800 bg-opacity-75 p-4 sm:p-6 rounded-lg shadow-md text-center border border-gray-800 transform transition-all duration-1000 ease-out
+            className={`backdrop-blur-[2px] bg-gray-800/50 p-4 sm:p-6 rounded-lg shadow-md text-center border border-gray-800 transform transition-all duration-1000 ease-out
             ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
             style={{ transitionDelay: '700ms' }}
           >
@@ -85,7 +85,7 @@ const WelcomeBlock = () => {
           </div>
           
           <div 
-            className={`bg-gray-800 bg-opacity-75 p-4 sm:p-6 rounded-lg shadow-md text-center border border-gray-800 transform transition-all duration-1000 ease-out
+            className={`backdrop-blur-[2px] bg-gray-800/50 p-4 sm:p-6 rounded-lg shadow-md text-center border border-gray-800 transform transition-all duration-1000 ease-out
             ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
             style={{ transitionDelay: '900ms' }}
           >
@@ -95,7 +95,7 @@ const WelcomeBlock = () => {
           </div>
           
           <div 
-            className={`bg-gray-800 bg-opacity-75 p-4 sm:p-6 rounded-lg shadow-md text-center border border-gray-800 transform transition-all duration-1000 ease-out
+            className={`backdrop-blur-[2px] bg-gray-800/50 p-4 sm:p-6 rounded-lg shadow-md text-center border border-gray-800 transform transition-all duration-1000 ease-out
             ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
             style={{ transitionDelay: '1100ms' }}
           >
