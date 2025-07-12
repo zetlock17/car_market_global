@@ -29,21 +29,21 @@ const CategoryBlock = () => {
     {
       title: 'Легковые автомобили',
       description: 'Автомобили из Китая, Кореи, Японии и Европы',
-      image: 'http://carmarket-global.ru/backend-assets/aito-m5.webp',
+      image: 'https://carmarket-global.ru/backend-assets/aito-m5.webp',
       link: '/automobiles',
       delay: 0
     },
     {
       title: 'Спецтехника',
       description: 'Строительная и промышленная спецтехника',
-      image: 'http://carmarket-global.ru/backend-assets/tracktor.webp',
+      image: 'https://carmarket-global.ru/backend-assets/tracktor.webp',
       link: '/special-vehicles',
       delay: 200
     },
     {
       title: 'Грузовые и пассажирские',
       description: 'Грузовики и автобусы для коммерческих перевозок',
-      image: 'http://carmarket-global.ru/backend-assets/ford-transit.webp',
+      image: 'https://carmarket-global.ru/backend-assets/ford-transit.webp',
       link: '/cargo-passenger-vehicles',
       delay: 400
     }

@@ -42,7 +42,7 @@ const WelcomeBlock = () => {
       ref={sectionRef}
       className="relative py-16 sm:py-24 min-h-[80vh] flex flex-col justify-center overflow-hidden bg-gray-900 rounded-lg shadow-lg"
       style={{
-        backgroundImage: 'linear-gradient(to right, rgba(17, 24, 39, 0.9), rgba(31, 41, 55, 0.3)), url("http://carmarket-global.ru/backend-assets/car-background.jpg")',
+        backgroundImage: 'linear-gradient(to right, rgba(17, 24, 39, 0.9), rgba(31, 41, 55, 0.3)), url("https://carmarket-global.ru/backend-assets/car-background.jpg")',
         // backgroundImage: `linear-gradient(to right, rgba(17, 24, 39, 0.9), rgba(31, 41, 55, 0.3)), url("${carBackground}")`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
