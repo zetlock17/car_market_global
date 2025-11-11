@@ -79,7 +79,7 @@ const WelcomeBlock = () => {
             ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
             style={{ transitionDelay: '700ms' }}
           >
-            <div className="text-5xl font-bold mb-2">100+</div>
+            <div className="text-5xl font-bold mb-2">700+</div>
             <p className="text-base sm:text-lg font-semibold text-gray-200">Автомобилей поставлено</p>
             <p className="text-sm text-gray-400 mt-1">За последний год</p>
           </div>
