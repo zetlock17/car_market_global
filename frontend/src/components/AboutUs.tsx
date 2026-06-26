@@ -26,12 +26,20 @@ const AboutUs = () => {
 
   const contacts = [
     {
-      icon: '📱',
-      title: 'Телеграм канал',
-      description: 'Подписывайтесь на наш канал для получения свежих предложений',
+      icon: '✈️',
+      title: 'Telegram',
+      description: 'Подписывайтесь на наш канал и пишите нам напрямую',
       link: 'https://t.me/car_market_global',
       text: '@car_market_global',
       delay: 100
+    },
+    {
+      icon: '📷',
+      title: 'Instagram',
+      description: 'Фото автомобилей и свежие новости в Instagram',
+      link: 'https://www.instagram.com/carmarket_global_125?igsh=MTB4bmFueHlsMnhzbw%3D%3D&utm_source=qr',
+      text: '@carmarket_global_125',
+      delay: 200
     },
     {
       icon: '💬',
@@ -39,14 +47,6 @@ const AboutUs = () => {
       description: 'Свяжитесь с нами напрямую',
       link: 'https://t.me/gold_digga_88',
       text: '@gold_digga_88',
-      delay: 200
-    },
-    {
-      icon: '📷',
-      title: 'Instagram',
-      description: 'Фото автомобилей и новости в Instagram',
-      link: 'https://www.instagram.com/carmarket_global?igsh=MTJ1cnN6bnFnMTcyYw%3D%3D&utm_source=qr',
-      text: '@carmarket_global',
       delay: 300
     },
     {
@@ -117,6 +117,21 @@ const AboutUs = () => {
               </a>
             </div>
           ))}
+        </div>
+
+        {/* Адрес офиса */}
+        <div
+          className={`mt-6 transform transition-all duration-1000 ease-out
+          ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}
+          style={{ transitionDelay: '500ms' }}
+        >
+          <div className="flex items-start space-x-4 bg-gray-800 rounded-xl border border-gray-700 p-6">
+            <div className="text-4xl">📍</div>
+            <div>
+              <h3 className="text-xl font-semibold text-white mb-2">Офис</h3>
+              <p className="text-gray-300">г. Владивосток, ул. Маковского, 48а</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

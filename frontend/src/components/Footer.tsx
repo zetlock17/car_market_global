@@ -25,21 +25,56 @@ const Footer = () => {
   }, []);
 
   return (
-    <footer 
+    <footer
       ref={footerRef}
-      className="pt-8 border-t border-gray-700 bg-gray-800 text-center text-gray-400 py-6 w-full overflow-hidden"
+      className="pt-8 border-t border-gray-700 bg-gray-800 text-gray-400 py-8 w-full overflow-hidden"
     >
-        <p 
-          className={`transform transition-all duration-1000 ease-out
-          ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}
-        >
+      <div
+        className={`container mx-auto max-w-6xl px-4 transform transition-all duration-1000 ease-out
+        ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-8">
+          {/* Контакты / соцсети */}
+          <div>
+            <h4 className="text-gray-200 font-semibold mb-3">Car Market Global</h4>
+            <p className="text-sm mb-3">г. Владивосток, ул. Маковского, 48а</p>
+            <div className="flex flex-wrap gap-4 text-sm">
+              <a
+                href="https://t.me/car_market_global"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-400 hover:text-blue-300 transition-colors"
+              >
+                Telegram
+              </a>
+              <a
+                href="https://www.instagram.com/carmarket_global_125?igsh=MTB4bmFueHlsMnhzbw%3D%3D&utm_source=qr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-400 hover:text-blue-300 transition-colors"
+              >
+                Instagram
+              </a>
+            </div>
+          </div>
+
+          {/* Реквизиты */}
+          <div className="sm:text-right">
+            <h4 className="text-gray-200 font-semibold mb-3">Реквизиты</h4>
+            <ul className="text-sm space-y-1 leading-relaxed">
+              <li>ИП Демишев Андрей Олегович</li>
+              <li>ИНН: 253912617308</li>
+              <li>ОГРН: 326253600048319</li>
+              <li>Банк: АО «ТБанк»</li>
+              <li>127287, г. Москва, ул. Хуторская 2-я, д. 38А</li>
+            </ul>
+          </div>
+        </div>
+
+        <p className="text-center text-sm border-t border-gray-700 pt-6">
           © {new Date().getFullYear()} Car Market Global. Все права защищены.
         </p>
-        {/* <p><a 
-            href="https://t.me/zetlock17" 
-            target="_blank" 
-            rel="noopener noreferrer"
-          >Разработчик сайта: Крыгин Алексей (@zetlock17)</a></p> */}
+      </div>
     </footer>
   )
 }
