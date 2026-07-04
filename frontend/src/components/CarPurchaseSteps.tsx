@@ -196,9 +196,10 @@ const CarPurchaseSteps = () => {
   };
 
   return (
-    <section 
+    <section
       ref={sectionRef}
-      className="py-12 px-4 bg-gray-900 overflow-hidden"
+      id="how-we-work"
+      className="py-12 px-4 bg-gray-900 overflow-hidden scroll-mt-24"
     >
       <div className="container mx-auto max-w-6xl">
         <h2 

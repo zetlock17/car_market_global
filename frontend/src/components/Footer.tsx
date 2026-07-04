@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import logo from '../assets/logo.jpg'
 
 const Footer = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -36,7 +38,14 @@ const Footer = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-8">
           {/* Контакты / соцсети */}
           <div>
-            <h4 className="text-gray-200 font-semibold mb-3">Car Market Global</h4>
+            <div className="flex items-center gap-3 mb-3">
+              <img
+                src={logo}
+                alt="Car Market Global"
+                className="w-11 h-11 rounded-lg object-cover"
+              />
+              <h4 className="text-gray-200 font-semibold">Car Market Global</h4>
+            </div>
             <p className="text-sm mb-3">г. Владивосток, ул. Маковского, 48а</p>
             <div className="flex flex-wrap gap-4 text-sm">
               <a
@@ -71,9 +80,12 @@ const Footer = () => {
           </div>
         </div>
 
-        <p className="text-center text-sm border-t border-gray-700 pt-6">
-          © {new Date().getFullYear()} Car Market Global. Все права защищены.
-        </p>
+        <div className="border-t border-gray-700 pt-6 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-sm">
+          <p>© {new Date().getFullYear()} Car Market Global. Все права защищены.</p>
+          <Link to="/privacy" className="text-blue-400 hover:text-blue-300 transition-colors">
+            Политика конфиденциальности
+          </Link>
+        </div>
       </div>
     </footer>
   )

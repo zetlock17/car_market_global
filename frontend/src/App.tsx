@@ -10,6 +10,7 @@ import AuthPanel from "./components/AuthPanel"
 import AdminPanel from "./components/AdminPanel"
 import ProtectedRoute from "./components/ProtectedRoute"
 import CarPage from "./components/CarPage"
+import PrivacyPolicy from "./components/PrivacyPolicy"
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
           <Route path="/special-vehicles" element={<SpecialVehiclesPage />} />
           <Route path="/cargo-passenger-vehicles" element={<CargoPassengerVehicles />} />
           <Route path="/contacts" element={<AboutUs />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/car/:id" element={<CarPage />} />
           <Route path="/login" element={<AuthPanel />} />
           <Route element={<ProtectedRoute />}>

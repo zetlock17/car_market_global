@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { createCallback, type CallbackRequest } from '../services/callbackService';
 
 interface FormData {
@@ -17,6 +18,7 @@ const initialFormData: FormData = {
 
 const CallToUs = () => {
     const [formData, setFormData] = useState<FormData>(initialFormData);
+    const [agreed, setAgreed] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState('');
@@ -31,6 +33,7 @@ const CallToUs = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (!agreed) return;
         setIsSubmitting(true);
         setSubmitStatus('idle');
         setErrorMessage('');
@@ -46,6 +49,7 @@ const CallToUs = () => {
             await createCallback(callbackData);
             setSubmitStatus('success');
             setFormData(initialFormData);
+            setAgreed(false);
         } catch (error) {
             setSubmitStatus('error');
             setErrorMessage(error instanceof Error ? error.message : 'Произошла ошибка при отправке формы');
@@ -152,12 +156,34 @@ const CallToUs = () => {
                                 />
                             </div>
 
-                            <button 
-                                type="submit" 
-                                disabled={isSubmitting}
+                            <label className="flex items-start gap-2 text-xs text-gray-400 cursor-pointer">
+                                <input
+                                    type="checkbox"
+                                    checked={agreed}
+                                    onChange={(e) => setAgreed(e.target.checked)}
+                                    required
+                                    className="mt-0.5 h-4 w-4 shrink-0 accent-blue-600 cursor-pointer"
+                                />
+                                <span>
+                                    Я согласен с{' '}
+                                    <Link
+                                        to="/privacy"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-blue-400 hover:text-blue-300 underline"
+                                    >
+                                        политикой конфиденциальности
+                                    </Link>{' '}
+                                    и даю согласие на обработку персональных данных
+                                </span>
+                            </label>
+
+                            <button
+                                type="submit"
+                                disabled={isSubmitting || !agreed}
                                 className={`w-full py-3 px-6 rounded-lg font-semibold transition-all duration-200 ${
-                                    isSubmitting 
-                                        ? 'bg-gray-600 text-gray-400 cursor-not-allowed' 
+                                    isSubmitting || !agreed
+                                        ? 'bg-gray-600 text-gray-400 cursor-not-allowed'
                                         : 'bg-blue-800 hover:bg-blue-900 text-white shadow-lg hover:shadow-xl'
                                 }`}
                             >
@@ -174,12 +200,6 @@ const CallToUs = () => {
                                 )}
                             </button>
                         </form>
-
-                        <div className="mt-4 pt-4 border-t border-gray-700">
-                            <p className="text-gray-400 text-xs text-center">
-                                Нажимая кнопку "Отправить заявку", вы соглашаетесь с обработкой персональных данных
-                            </p>
-                        </div>
                     </div>
                 </div>
             </div>

@@ -155,9 +155,10 @@ const ReviewsBlock = () => {
   const paginationItems = getPaginationItems(reviews.length, activeIndex);
 
   return (
-    <section 
+    <section
       ref={sectionRef}
-      className="py-12 px-4 bg-gray-900 overflow-hidden"
+      id="reviews"
+      className="py-12 px-4 bg-gray-900 overflow-hidden scroll-mt-24"
     >
       <div className="container mx-auto max-w-4xl">
         <h2 

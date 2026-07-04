@@ -70,7 +70,8 @@ const AdvantagesBlock = () => {
   return (
     <section
       ref={sectionRef}
-      className="py-12 sm:py-16 px-4 overflow-hidden"
+      id="advantages"
+      className="py-12 sm:py-16 px-4 overflow-hidden scroll-mt-24"
     >
       <div className="container mx-auto max-w-6xl">
         {/* Заголовок */}
