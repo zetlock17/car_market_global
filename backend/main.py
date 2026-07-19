@@ -9,7 +9,7 @@ import os
 import shutil
 from typing import List, Optional
 from dotenv import load_dotenv
-from yandex_forms import forward_to_yandex_form
+from google_forms import forward_to_google_form
 
 load_dotenv()
 
@@ -576,9 +576,9 @@ async def create_callback(callback_request: CallbackRequest, background_tasks: B
         conn.close()
         
         if row:
-            # Дублируем заявку в Яндекс.Форму в фоне (не блокирует ответ).
+            # Дублируем заявку в Google Forms в фоне (не блокирует ответ).
             background_tasks.add_task(
-                forward_to_yandex_form,
+                forward_to_google_form,
                 callback_request.name,
                 callback_request.phone,
                 callback_request.contact_method,
