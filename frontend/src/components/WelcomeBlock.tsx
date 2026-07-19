@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createCallback } from '../services/callbackService';
-import heroCar from '../assets/aito-m5.webp';
+import heroCar from '../assets/lexus.png';
 
 const features = [
   {
@@ -224,7 +224,7 @@ const WelcomeBlock = () => {
             <img
               src={heroCar}
               alt="Автомобиль под заказ"
-              className={`w-full h-auto object-contain drop-shadow-2xl transform transition-all duration-1000 delay-300 ease-out
+              className={`w-full h-auto object-contain drop-shadow-2xl -scale-x-100 transform transition-all duration-1000 delay-300 ease-out
               ${isVisible ? 'translate-x-0 opacity-100' : 'translate-x-16 opacity-0'}`}
             />
             <div

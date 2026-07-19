@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, status, Depends, UploadFile, File, Form, Header
+from fastapi import FastAPI, HTTPException, status, Depends, UploadFile, File, Form, Header, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
@@ -9,6 +9,7 @@ import os
 import shutil
 from typing import List, Optional
 from dotenv import load_dotenv
+from yandex_forms import forward_to_yandex_form
 
 load_dotenv()
 
@@ -555,10 +556,10 @@ async def delete_car(car_id: int, token: str = Depends(verify_token_header)):
 
 # Callback endpoints
 @app.post("/api/callbacks", response_model=Callback, status_code=status.HTTP_201_CREATED)
-async def create_callback(callback_request: CallbackRequest):
+async def create_callback(callback_request: CallbackRequest, background_tasks: BackgroundTasks):
     if callback_request.contact_method not in ['phone', 'whatsapp', 'telegram']:
         raise HTTPException(status_code=400, detail="Invalid contact method")
-    
+
     try:
         conn = sqlite3.connect(DATABASE)
         cursor = conn.cursor()
@@ -575,6 +576,14 @@ async def create_callback(callback_request: CallbackRequest):
         conn.close()
         
         if row:
+            # Дублируем заявку в Яндекс.Форму в фоне (не блокирует ответ).
+            background_tasks.add_task(
+                forward_to_yandex_form,
+                callback_request.name,
+                callback_request.phone,
+                callback_request.contact_method,
+                callback_request.model,
+            )
             return Callback(
                 id=row[0],
                 name=row[1],

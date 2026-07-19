@@ -11,6 +11,7 @@ import AdminPanel from "./components/AdminPanel"
 import ProtectedRoute from "./components/ProtectedRoute"
 import CarPage from "./components/CarPage"
 import PrivacyPolicy from "./components/PrivacyPolicy"
+import CookieBanner from "./components/CookieBanner"
 
 function App() {
   return (
@@ -32,6 +33,7 @@ function App() {
         </Routes>
       </main>
       <Footer />
+      <CookieBanner />
     </div>
   )
 }
